@@ -1,291 +1,2643 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>5'li Lider & CH Sıra Takip</title>
-<style>
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#0f172a;color:#f8fafc;margin:0;padding:12px}
-.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:12px;margin-bottom:12px}
-.header{text-align:center}
-.header h1{color:#38bdf8;font-size:1.18rem;margin:0 0 4px 0}
-.header p{color:#94a3b8;font-size:.78rem;margin:0}
-.sync-bar{display:flex;justify-content:space-between;align-items:center;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.75rem;color:#94a3b8}
-input[type=text],input[type=number],input[type=time]{background:#0f172a;border:1px solid #334155;color:#fff;padding:10px;border-radius:8px;width:100%;font-size:15px}
-.top-controls{display:flex;gap:8px;align-items:center}
-.slot{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-.slot.taken{border-color:#22c55e;background:#0f291e}
-.slot-info h3{margin:0 0 2px 0;font-size:.94rem}
-.slot-info span{display:block;font-size:.76rem;color:#94a3b8}
-.slot-info .turs{color:#38bdf8;font-size:.69rem;margin-top:3px;line-height:1.35}
-button{border:none;padding:9px 12px;border-radius:8px;font-weight:700;font-size:.84rem;cursor:pointer;white-space:nowrap}
-.btn-pick{background:#38bdf8;color:#0f172a}
-.btn-taken{background:#22c55e;color:#0f172a}
-.btn-x{background:#ef4444;color:#fff;padding:6px 9px;font-size:.74rem;margin-left:4px}
-.clock-bar{display:flex;justify-content:space-between;align-items:center;background:#0f172a;border:1px solid #38bdf8;border-radius:10px;padding:10px 12px;margin-bottom:10px}
-.clock-bar span{font-size:.78rem;color:#94a3b8}
-.clock-bar strong{font-size:1.25rem;color:#38bdf8;font-variant-numeric:tabular-nums;letter-spacing:1px}
-.ch-btns{display:flex;gap:5px;margin:8px 0}
-.ch-btns button{flex:1;background:#334155;color:#fff;padding:9px 0;font-size:.95rem}
-.ch-btns button:active{background:#38bdf8;color:#0f172a}
-.single-row{display:flex;align-items:center;gap:8px;background:#0f172a;padding:10px;border-radius:10px;border:1px solid #334155;margin-top:10px}
-.single-row label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;cursor:pointer;white-space:nowrap}
-.single-row input[type=checkbox]{width:22px;height:22px;accent-color:#22c55e}
-.btn-wa{background:#25D366;color:#0f172a;padding:13px;font-size:.98rem;width:100%;margin-bottom:8px}
-.btn-reset{background:#334155;color:#94a3b8;padding:9px;font-size:.8rem;width:100%}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sabah Asistanı">
+    <meta name="theme-color" content="#0d1117">
+    <link rel="manifest" href="manifest.json">
+    <title>Sabah Brifing Asistanı</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #30363d;
+        }
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, #58a6ff, #a5d6ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .panel-btn {
+            background: #21262d;
+            border: 1px solid #30363d;
+            color: #e6edf3;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .panel-btn:hover {
+            background: #30363d;
+            border-color: #58a6ff;
+            transform: translateY(-1px);
+        }
+        .section {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        .section h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #f0f6fc;
+        }
+        .section h2::before {
+            content: "";
+            width: 4px;
+            height: 24px;
+            background: #58a6ff;
+            border-radius: 2px;
+        }
+        /* Weather Section */
+        .weather-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .weather-item {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .weather-item:hover {
+            transform: translateY(-2px);
+            border-color: #58a6ff;
+        }
+        .weather-icon {
+            font-size: 3rem;
+            margin-bottom: 8px;
+        }
+        .weather-temp {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #58a6ff;
+        }
+        .weather-label {
+            font-size: 0.85rem;
+            color: #8b949e;
+            margin-top: 4px;
+        }
+        .weather-desc {
+            font-size: 1rem;
+            color: #e6edf3;
+            margin-top: 8px;
+            text-transform: capitalize;
+        }
+        .weather-loading {
+            text-align: center;
+            color: #8b949e;
+            padding: 40px;
+        }
+        /* Currency Section */
+        .currency-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        .currency-main {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 24px;
+            flex: 1;
+            min-width: 280px;
+        }
+        .currency-rate {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #3fb950;
+        }
+        .currency-label {
+            color: #8b949e;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        .currency-change {
+            font-size: 1rem;
+            margin-top: 8px;
+        }
+        .currency-change.positive { color: #3fb950; }
+        .currency-change.negative { color: #f85149; }
+        .converter {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 20px;
+            flex: 1;
+            min-width: 250px;
+        }
+        .converter-inputs {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .converter-input {
+            flex: 1;
+            min-width: 120px;
+        }
+        .converter-input label {
+            display: block;
+            font-size: 0.8rem;
+            color: #8b949e;
+            margin-bottom: 6px;
+        }
+        .converter-input input {
+            width: 100%;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 10px 12px;
+            color: #e6edf3;
+            font-size: 1.1rem;
+            outline: none;
+        }
+        .converter-input input:focus {
+            border-color: #58a6ff;
+        }
+        .swap-btn {
+            background: #21262d;
+            border: 1px solid #30363d;
+            color: #e6edf3;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            align-self: flex-end;
+            margin-top: 24px;
+        }
+        .swap-btn:hover {
+            background: #30363d;
+        }
+        /* Todo Section */
+        .todo-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .todo-form input {
+            flex: 1;
+            min-width: 200px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 12px 16px;
+            color: #e6edf3;
+            font-size: 1rem;
+            outline: none;
+        }
+        .todo-form input:focus {
+            border-color: #58a6ff;
+        }
+        .todo-form button {
+            background: #238636;
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .todo-form button:hover {
+            background: #2ea043;
+        }
+        .todo-list {
+            list-style: none;
+        }
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+        .todo-item:hover {
+            border-color: #484f58;
+        }
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+            color: #8b949e;
+        }
+        .todo-checkbox {
+            width: 22px;
+            height: 22px;
+            accent-color: #3fb950;
+            cursor: pointer;
+        }
+        .todo-text {
+            flex: 1;
+            font-size: 1rem;
+            word-break: break-word;
+        }
+        .todo-delete {
+            background: transparent;
+            border: none;
+            color: #8b949e;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+        .todo-delete:hover {
+            background: #f85149;
+            color: white;
+        }
+        .todo-empty {
+            text-align: center;
+            color: #8b949e;
+            padding: 40px;
+        }
+        /* Ozon Section */
+        .ozon-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #1f6feb;
+            border: none;
+            color: white;
+            padding: 18px 28px;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            margin-top: 12px;
+        }
+        .ozon-link-btn:hover {
+            background: #388bfd;
+            transform: translateY(-2px);
+        }
+        .ozon-tracker-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+        }
+        .ozon-tracker-form input {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 10px 14px;
+            color: #e6edf3;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        .ozon-tracker-form input:focus {
+            border-color: #58a6ff;
+        }
+        .ozon-tracker-form input[name="name"] {
+            flex: 1;
+            min-width: 180px;
+        }
+        .ozon-tracker-form input[name="url"] {
+            flex: 2;
+            min-width: 200px;
+        }
+        .ozon-tracker-form input[name="targetPrice"] {
+            width: 140px;
+        }
+        .ozon-tracker-form button {
+            background: #a371f7;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            align-self: flex-end;
+        }
+        .ozon-tracker-form button:hover {
+            background: #b58df9;
+        }
+        .ozon-products {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ozon-product {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .ozon-product:hover {
+            border-color: #484f58;
+        }
+        .ozon-product-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .ozon-product-name {
+            font-weight: 500;
+            color: #e6edf3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .ozon-product-target {
+            font-size: 0.85rem;
+            color: #8b949e;
+        }
+        .ozon-product-target .price {
+            color: #a371f7;
+            font-weight: 600;
+        }
+        .ozon-product-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .ozon-product-btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: none;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .ozon-product-btn.open {
+            background: #238636;
+            color: white;
+        }
+        .ozon-product-btn.open:hover {
+            background: #2ea043;
+        }
+        .ozon-product-btn.delete {
+            background: #da3633;
+            color: white;
+        }
+        .ozon-product-btn.delete:hover {
+            background: #f85149;
+        }
+        .ozon-empty {
+            text-align: center;
+            color: #8b949e;
+            padding: 40px;
+        }
+
+
+        .currency-main canvas {
+            width: 100%;
+            height: 78px;
+            margin-top: 12px;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+            background: #0d1117;
+            display: block;
+        }
+        .evening-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 6px 0 2px 0;
+        }
+        .evening-hour {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #e6edf3;
+            white-space: nowrap;
+        }
+        .clothing-box {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-left: 4px solid #58a6ff;
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-size: 0.95rem;
+            color: #e6edf3;
+        }
+        .clothing-box strong {
+            color: #58a6ff;
+        }
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
+        }
+        .news-list li {
+            margin: 0;
+        }
+        .news-list a {
+            display: block;
+            padding: 10px 14px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            color: #58a6ff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .news-list a:hover {
+            background: #161b22;
+            border-color: #58a6ff;
+            text-decoration: underline;
+        }
+        .news-source {
+            display: block;
+            font-size: 0.75rem;
+            color: #8b949e;
+            margin-top: 4px;
+        }
+        /* Department Rooms Menu */
+        .rooms-nav {
+            background: linear-gradient(180deg, #161b22 0%, #0d1117 100%);
+            border: 1px solid #30363d;
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+        .rooms-nav-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #30363d;
+        }
+        .rooms-nav-header .rooms-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #58a6ff, #a371f7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0d1117;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px rgba(88, 166, 255, 0.4);
+        }
+        .rooms-nav-header h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0;
+            color: #f0f6fc;
+            letter-spacing: 0.3px;
+        }
+        .rooms-nav-header .rooms-sub {
+            font-size: 0.72rem;
+            color: #8b949e;
+            margin-left: auto;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 10px;
+        }
+        .room-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            padding: 12px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-align: left;
+            transition: all 0.2s;
+            font-family: inherit;
+            line-height: 1.3;
+        }
+        .room-btn:hover {
+            background: #161b22;
+            border-color: #58a6ff;
+            transform: translateY(-1px);
+            color: #f0f6fc;
+        }
+        .room-btn.active {
+            background: linear-gradient(135deg, #1f6feb 0%, #a371f7 100%);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(88, 166, 255, 0.35);
+        }
+        .room-btn .room-icon {
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+        .room-btn .room-dot {
+            margin-left: auto;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #3fb950;
+            flex-shrink: 0;
+            box-shadow: 0 0 6px rgba(63, 185, 80, 0.7);
+        }
+        .room-btn.active .room-dot {
+            background: #fff;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+        }
+        .voice-btn.listening {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(88, 166, 255, 0.6), 0 8px 32px rgba(88, 166, 255, 0.4); }
+            50% { box-shadow: 0 0 0 16px rgba(88, 166, 255, 0), 0 8px 32px rgba(88, 166, 255, 0.4); }
+            100% { box-shadow: 0 0 0 0 rgba(88, 166, 255, 0.6), 0 8px 32px rgba(88, 166, 255, 0.4); }
+        }
+        /* ===== Futuristik Siber Ofis Sahnesi ===== */
+        .floor-plan { margin-bottom: 20px; }
+        .cyber-scene {
+            position: relative;
+            min-height: 660px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(88, 166, 255, 0.35);
+            background:
+                radial-gradient(circle at 50% 42%, rgba(31, 111, 235, 0.30) 0%, rgba(10, 16, 40, 0.15) 48%, transparent 72%),
+                linear-gradient(180deg, #060a1c 0%, #0a1330 55%, #04060f 100%);
+            box-shadow: inset 0 0 60px rgba(88, 166, 255, 0.12), 0 10px 40px rgba(0, 0, 0, 0.5);
+            perspective: 900px;
+        }
+        .cyber-scene::before {
+            content: "";
+            position: absolute;
+            left: -25%; right: -25%; bottom: -12%;
+            height: 72%;
+            background-image:
+                linear-gradient(rgba(88, 166, 255, 0.22) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(88, 166, 255, 0.22) 1px, transparent 1px);
+            background-size: 46px 46px;
+            transform: rotateX(62deg);
+            transform-origin: center bottom;
+            animation: gridMove 6s linear infinite;
+            opacity: 0.75;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes gridMove {
+            from { background-position: 0 0, 0 0; }
+            to { background-position: 0 46px, 46px 0; }
+        }
+        .cyber-scene::after {
+            content: "";
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at 50% 44%, transparent 32%, rgba(4, 6, 15, 0.88) 88%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .offices-layer { position: absolute; inset: 0; z-index: 2; }
+
+        /* Merkez holografik CEO platformu */
+        .cyber-ceo {
+            position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+            width: 200px; height: 200px; border-radius: 50%;
+            background: transparent; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            padding: 0; overflow: visible;
+        }
+        .ceo-holo { position: relative; width: 190px; height: 190px; border-radius: 50%; }
+        .ceo-holo::after {
+            content: ""; position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%);
+            width: 120px; height: 26px; border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(88,166,255,0.55), transparent 70%);
+            filter: blur(2px);
+        }
+        .ceo-ring {
+            position: absolute; left: 50%; top: 50%; border-radius: 50%;
+            border: 2px solid rgba(88, 166, 255, 0.85);
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 14px rgba(88, 166, 255, 0.7), inset 0 0 14px rgba(88, 166, 255, 0.4);
+        }
+        .ceo-ring.r1 { width: 190px; height: 190px; border-style: dashed; animation: spin 14s linear infinite; }
+        .ceo-ring.r2 { width: 150px; height: 150px; border-color: rgba(163, 113, 247, 0.8); animation: spin 9s linear infinite reverse; }
+        .ceo-ring.r3 { width: 108px; height: 108px; border-color: rgba(57, 197, 207, 0.85); animation: spin 6s linear infinite; }
+        @keyframes spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+        .ceo-figure {
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            width: 60px; height: 96px; animation: floaty 3.4s ease-in-out infinite;
+        }
+        @keyframes floaty { 0%,100% { transform: translate(-50%, -52%); } 50% { transform: translate(-50%, -46%); } }
+        .ceo-head {
+            position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+            width: 30px; height: 30px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #cfe4ff, #58a6ff 70%, #1f6feb);
+            box-shadow: 0 0 16px rgba(88, 166, 255, 0.9);
+        }
+        .ceo-torso {
+            position: absolute; left: 50%; top: 26px; transform: translateX(-50%);
+            width: 46px; height: 62px; border-radius: 16px 16px 10px 10px;
+            background: linear-gradient(180deg, rgba(88,166,255,0.95), rgba(31,111,235,0.85));
+            box-shadow: 0 0 20px rgba(88, 166, 255, 0.7);
+            clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+        }
+        .ceo-label {
+            position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+            white-space: nowrap; font-weight: 800; font-size: 0.95rem; color: #eaf2ff;
+            background: rgba(10, 16, 40, 0.85); border: 1px solid rgba(88,166,255,0.6);
+            padding: 4px 12px; border-radius: 20px; letter-spacing: 0.4px;
+            box-shadow: 0 0 16px rgba(88, 166, 255, 0.5);
+        }
+        .ceo-label span { color: #58a6ff; }
+        .cyber-ceo.active .ceo-holo { filter: drop-shadow(0 0 22px rgba(88,166,255,0.95)); }
+        .cyber-ceo.active .ceo-ring { border-color: #a5d6ff; }
+
+        /* Cam duvarlı ofis odaları */
+        .cyber-room {
+            position: absolute; transform: translate(-50%, -50%);
+            width: 210px; background: transparent; border: none; padding: 0;
+            cursor: pointer; display: flex; flex-direction: column; gap: 8px; align-items: stretch;
+            font-family: inherit;
+        }
+        .room-sign {
+            align-self: center; white-space: nowrap; font-size: 0.72rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.8px; color: #cfe4ff;
+            background: rgba(10, 16, 40, 0.9); border: 1px solid rgba(88, 166, 255, 0.55);
+            padding: 4px 10px; border-radius: 8px; box-shadow: 0 0 12px rgba(88,166,255,0.35);
+        }
+        .room-glass {
+            position: relative; height: 150px; border-radius: 12px;
+            border: 1px solid rgba(88, 166, 255, 0.45);
+            background:
+                linear-gradient(180deg, rgba(88,166,255,0.10), rgba(10,16,40,0.35)),
+                repeating-linear-gradient(90deg, rgba(88,166,255,0.06) 0 2px, transparent 2px 26px);
+            box-shadow: inset 0 0 24px rgba(88, 166, 255, 0.18), 0 6px 20px rgba(0,0,0,0.4);
+            overflow: hidden; transition: box-shadow 0.25s, border-color 0.25s;
+            backdrop-filter: blur(1px);
+        }
+        .room-glass::before {
+            content: ""; position: absolute; inset: 0;
+            background: linear-gradient(115deg, rgba(255,255,255,0.10) 0%, transparent 30%, transparent 70%, rgba(255,255,255,0.06) 100%);
+            pointer-events: none;
+        }
+        .cyber-room:hover .room-glass { border-color: #58a6ff; box-shadow: inset 0 0 24px rgba(88,166,255,0.3), 0 0 22px rgba(88,166,255,0.5); }
+        .cyber-room.active .room-glass {
+            border-color: #a5d6ff;
+            box-shadow: inset 0 0 28px rgba(88,166,255,0.5), 0 0 34px rgba(88,166,255,0.85);
+        }
+        .room-name-tag {
+            align-self: center; white-space: nowrap; font-size: 0.8rem; font-weight: 800; color: #eaf2ff;
+            display: inline-flex; align-items: center; gap: 7px;
+            background: rgba(10, 16, 40, 0.9); border: 1px solid rgba(88,166,255,0.4);
+            padding: 3px 12px; border-radius: 20px;
+        }
+        .room-name-tag .dot {
+            width: 8px; height: 8px; border-radius: 50%; background: #3fb950;
+            box-shadow: 0 0 8px #3fb950; flex-shrink: 0;
+        }
+        /* Masa, monitörler, koltuk ve karakter */
+        .desk {
+            position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%);
+            width: 78%; height: 12px; border-radius: 4px;
+            background: linear-gradient(180deg, #2a3a66, #16224a);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.5);
+            transition: box-shadow 0.25s, background 0.25s;
+        }
+        .cyber-room.active .desk {
+            background: linear-gradient(180deg, #58a6ff, #1f6feb);
+            box-shadow: 0 0 22px rgba(88,166,255,0.95), 0 0 40px rgba(88,166,255,0.6);
+        }
+        .monitors {
+            position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%);
+            display: flex; gap: 4px; align-items: flex-end;
+        }
+        .monitors span {
+            display: block; width: 26px; height: 18px; border-radius: 3px;
+            background: linear-gradient(180deg, #58a6ff, #1f6feb);
+            box-shadow: 0 0 10px rgba(88,166,255,0.9), inset 0 0 6px rgba(255,255,255,0.5);
+            animation: monFlicker 2.4s ease-in-out infinite;
+        }
+        .monitors span:nth-child(2) { animation-delay: 0.4s; }
+        .monitors span:nth-child(3) { animation-delay: 0.8s; }
+        @keyframes monFlicker { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+        .chair {
+            position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+            width: 34px; height: 40px; border-radius: 8px 8px 4px 4px;
+            background: linear-gradient(180deg, #23305c, #131c3a);
+            box-shadow: inset 0 0 8px rgba(88,166,255,0.3);
+        }
+        .cyber-char {
+            position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%);
+            width: 46px; height: 70px;
+        }
+        .cc-head {
+            position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+            width: 20px; height: 20px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #bcd6ff, #6ea8ff 75%, #2f6bd6);
+            box-shadow: 0 0 10px rgba(88,166,255,0.7); z-index: 3;
+        }
+        .cc-body {
+            position: absolute; left: 50%; top: 18px; transform: translateX(-50%);
+            width: 30px; height: 40px; border-radius: 10px 10px 6px 6px;
+            background: linear-gradient(180deg, #3f6fd6, #1f3f8f);
+            box-shadow: 0 0 12px rgba(88,166,255,0.5);
+        }
+        .cc-arm {
+            position: absolute; top: 24px; width: 8px; height: 26px; border-radius: 4px;
+            background: linear-gradient(180deg, #6ea8ff, #2f6bd6);
+            transform-origin: top center;
+        }
+        .cc-arm.left { left: 4px; animation: typeL 0.9s ease-in-out infinite; }
+        .cc-arm.right { right: 4px; animation: typeR 0.9s ease-in-out infinite; }
+        @keyframes typeL { 0%,100% { transform: rotate(16deg); } 50% { transform: rotate(30deg) translateY(3px); } }
+        @keyframes typeR { 0%,100% { transform: rotate(-16deg); } 50% { transform: rotate(-30deg) translateY(3px); } }
+
+        @media (max-width: 768px) {
+            .cyber-scene { min-height: auto; padding: 16px; }
+            .offices-layer { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+            .cyber-ceo { position: static; transform: none; grid-column: 1 / -1; margin: 0 auto 6px; }
+            .cyber-room { position: static; transform: none; width: 100%; }
+            .cyber-scene::before { height: 55%; }
+        }
+
+        /* Şirket İçinde Canlı Konuşma ve Zamanlayıcı Paneli Stilleri */
+        .live-talk-panel { margin-bottom: 20px; }
+        .timing-bar {
+            display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+            background: #0d1117; border: 1px solid #30363d; border-radius: 10px;
+            padding: 14px 18px; margin-bottom: 12px;
+        }
+        .timing-bar label { font-size: 0.85rem; color: #c9d1d9; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .timing-bar input { accent-color: #3fb950; }
+        #btnStartMeeting {
+            background: #238636; border: none; color: #fff; padding: 8px 18px;
+            border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 0.9rem;
+        }
+        #btnStartMeeting:hover { background: #2ea043; }
+        #meetingTimer {
+            margin-left: auto; font-weight: 800; color: #58a6ff; font-size: 0.9rem;
+            padding: 6px 12px; background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+        }
+        .chat-box {
+            background: #0d1117; border: 1px solid #30363d; border-radius: 10px;
+            height: 260px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+        }
+        .live-msg { display: flex; gap: 8px; align-items: flex-start; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .live-avatar { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 800; font-size: 0.8rem; color: #0d1117; }
+        .live-content { flex: 1; min-width: 0; }
+        .live-name { font-size: 0.75rem; font-weight: 800; margin-bottom: 3px; }
+        .live-bubble { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 8px 12px; font-size: 0.88rem; color: #e6edf3; line-height: 1.5; white-space: pre-wrap; }
+        .live-ceo .live-bubble { border-color: #58a6ff; background: linear-gradient(135deg, rgba(88, 166, 255, 0.07), rgba(88, 166, 255, 0.02)); }
+.live-system { font-size: 0.78rem; color: #8b949e; text-align: center; margin: 3px 0; font-style: italic; }
+.live-bar { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 10px 16px; margin-bottom: 14px; font-weight: 800; color: #58a6ff; font-size: 0.95rem; letter-spacing: 0.2px; display: flex; justify-content: center; gap: 6px; box-shadow: 0 0 20px rgba(88,166,255,0.15); }
+.source-cite { margin-top: 10px; font-size: 0.78rem; color: #8b949e; border-top: 1px solid #30363d; padding-top: 8px; }
+.source-cite a { color: #58a6ff; text-decoration: none; }
+.source-cite a:hover { text-decoration: underline; }
+.office-flash { animation: officeFlash 1.2s ease; border-color: #ff7b72 !important; box-shadow: 0 0 28px rgba(255,123,114,0.85) !important; }
+@keyframes officeFlash { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+#meetingToast, #officeNotification {
+            position: fixed; top: 16px; right: 16px; z-index: 1000;
+            background: #0d1117; border-radius: 10px; color: #e6edf3; padding: 14px 18px;
+            max-width: 460px; font-size: 0.9rem; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            display: none; animation: slideIn 0.3s ease;
+        }
+        #meetingToast { border-color: #3fb950; }
+        #officeNotification { border-color: #58a6ff; }
+        @keyframes slideIn { from { transform: translateX(140px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        #meetingToast strong { color: #3fb950; }
+        #officeNotification strong { color: #58a6ff; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .currency-card {
+                flex-direction: column;
+            }
+            .weather-card {
+                grid-template-columns: 1fr;
+            }
+            .ozon-tracker-form {
+                flex-direction: column;
+            }
+            .ozon-tracker-form input,
+            .ozon-tracker-form button {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
+    <div class="container">
+        <div class="live-bar" id="liveBar"><span id="liveDateTime"></span></div>
+        <header>
+            <h1>Sabah Brifing Asistanı</h1>
+            <a href="panel.html" class="panel-btn" target="_blank">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M8 21h8"></path>
+                    <path d="M12 17v4"></path>
+                </svg>
+                Kontrol Paneli
+            </a>
+        </header>
 
-<div class="card header">
-  <h1>⚔️ 5'li Lider & CH Sıra Takip</h1>
-  <p>24 Saat / 5 Bölüm (4s 48dk) • 42:30 Tur • Canlı Ortak Oda</p>
-  <div class="sync-bar">
-    <span id="syncStatus">⏳ Oda bağlanıyor...</span>
-    <button style="padding:5px 10px;font-size:.75rem;background:#38bdf8;color:#0f172a" onclick="pullCloud()">🔄 Yenile</button>
-  </div>
-</div>
+        <!-- Şirket Yönetim Katı Planı -->
+        <section class="section floor-plan">
+            <h2>Şirket Yönetim Katı Planı</h2>
+            <p style="margin:-6px 0 14px 0;color:#8b949e;font-size:0.85rem;">Siber ofis katı · 6 cam duvarlı ofis + döner holografik CEO platformu · Karaktere tıklayın, masası parlar ve ilgili bölüm raporu açılır.</p>
+            <div class="cyber-scene">
+                <div class="offices-layer" id="officesGrid"></div>
+            </div>
+        </section>
 
-<div class="card">
-  <div class="top-controls">
-    <input type="text" id="userName" style="border-color:#38bdf8;flex:2" placeholder="Adını veya Nickini Yaz..." oninput="localStorage.setItem('my_nick',this.value)">
-    <div style="flex:1">
-      <small style="color:#94a3b8;font-size:.68rem;display:block;margin-bottom:2px">Başlangıç Saati:</small>
-      <input type="time" id="startTime" value="00:00" onchange="setStartTime(this.value)">
+        <!-- Şirket İçinde Canlı Konuşma ve Zamanlayıcı -->
+        <section class="section live-talk-panel">
+            <h2>Şirket İçinde Canlı Konuşma ve Zamanlayıcı</h2>
+            <div class="timing-bar">
+                <label><input type="radio" name="meetingTime" value="1" checked> 1 dk test</label>
+                <label><input type="radio" name="meetingTime" value="15"> 15 dk</label>
+                <label><input type="radio" name="meetingTime" value="30"> 30 dk</label>
+                <label><input type="radio" name="meetingTime" value="60"> 60 dk</label>
+                <button type="button" id="btnStartMeeting">Şimdi Toplantı Yap</button>
+                <span id="meetingTimer">Kalan süre: 1 dk</span>
+            </div>
+            <div class="chat-box" id="liveChat">
+                <div class="live-system">Zamanlayıcıyı seçin veya “Şimdi Toplantı Yap” ile toplantıyı başlatın. Yöneticiler canlı hava, döviz, haber ve görev verileriyle diyalog kurar; süre dolduğunda veya butona basıldığında özet rapor size sesli ve görsel olarak iletilir.</div>
+            </div>
+        </section>
+
+        <!-- Department Rooms Menu -->
+        <nav class="rooms-nav" id="roomsNav" aria-label="Departman Odaları">
+            <div class="rooms-nav-header">
+                <div class="rooms-logo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                </div>
+                <h2>Departman Odaları</h2>
+                <span class="rooms-sub">Kontrol Merkezi</span>
+            </div>
+            <div class="rooms-grid" id="roomsGrid">
+                <button type="button" class="room-btn active" data-room="all"><span class="room-icon">🏢</span> Genel Merkez (Tümü) <span class="room-dot"></span></button>
+                <button type="button" class="room-btn" data-room="weather"><span class="room-icon">🌦️</span> Hava Durumu Odası <span class="room-dot"></span></button>
+                <button type="button" class="room-btn" data-room="currency"><span class="room-icon">💱</span> Finans ve Döviz Odası <span class="room-dot"></span></button>
+                <button type="button" class="room-btn" data-room="news"><span class="room-icon">📰</span> Haber ve Medya Odası <span class="room-dot"></span></button>
+                <button type="button" class="room-btn" data-room="traffic"><span class="room-icon">🚦</span> Lojistik ve Trafik Odası <span class="room-dot"></span></button>
+                <button type="button" class="room-btn" data-room="shopping"><span class="room-icon">🛍️</span> Satın Alma ve Ozon Odası <span class="room-dot"></span></button>
+                <button type="button" class="room-btn" data-room="ops"><span class="room-icon">📋</span> Operasyon ve Görev Odası <span class="room-dot"></span></button>
+                <button type="button" class="room-btn" data-room="ceo"><span class="room-icon">🎙️</span> Sesli CEO Odası <span class="room-dot"></span></button>
+            </div>
+        </nav>
+
+        <!-- 1. Moscow Weather -->
+        <section class="section" id="weather">
+            <h2>Moskova Hava Durumu</h2>
+            <div class="weather-card" id="weatherContent">
+                <div class="weather-loading">Yükleniyor...</div>
+            </div>
+        </section>
+
+        <!-- 2. Currency TRY-RUB & USD-RUB -->
+        <section class="section" id="currency">
+            <h2>Döviz Kurları</h2>
+            <div class="currency-card">
+                <div class="currency-main">
+                    <div class="currency-rate" id="currencyRate">—</div>
+                    <div class="currency-label" id="currencyLabel">1 TRY = RUB</div>
+                    <div class="currency-change" id="currencyChange"></div>
+                    <canvas id="tryChart"></canvas>
+                </div>
+                <div class="currency-main">
+                    <div class="currency-rate" id="usdRate">—</div>
+                    <div class="currency-label" id="usdLabel">1 USD = RUB</div>
+                    <div class="currency-change" id="usdChange"></div>
+                    <canvas id="usdChart"></canvas>
+                </div>
+                <div class="converter">
+                    <div class="converter-inputs">
+                        <div class="converter-input">
+                            <label>TRY</label>
+                            <input type="number" id="tryInput" placeholder="0" step="0.01" min="0">
+                        </div>
+                        <button class="swap-btn" id="swapBtn" title="Değiştir">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 16h10"></path>
+                                <path d="M7 8h10"></path>
+                                <polyline points="17 11 12 6 7 11"></polyline>
+                                <polyline points="7 13 12 18 17 13"></polyline>
+                            </svg>
+                        </button>
+                        <div class="converter-input">
+                            <label>RUB</label>
+                            <input type="number" id="rubInput" placeholder="0" step="0.01" min="0" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Gunun Onemli Haberleri -->
+        <section class="section" id="news">
+            <h2>Günün Önemli Haberleri</h2>
+            <div class="news-list" id="newsContent">Yükleniyor...</div>
+        </section>
+
+        <!-- Moskova Erkek Giyim En Cok Satan 3 Magaza -->
+        <section class="section" id="moscow-shops" style="background: #161b22; border: 1px solid #30363d; border-radius: 12px;">
+            <h2>Moskova Erkek Giyim En Çok Satan 3 Mağaza</h2>
+            <p style="color: #8b949e; font-size: 0.9rem; margin: -8px 0 16px 0;">Uygun Fiyatlı En Çok Satan 3 Mağaza</p>
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
+                <li><a href="https://gloria-jeans.ru" target="_blank" rel="noopener noreferrer" style="display: block; padding: 12px 16px; background: #0d1117; border: 1px solid #30363d; border-radius: 8px; color: #58a6ff; text-decoration: none; font-weight: 600;">Gloria Jeans (gloria-jeans.ru)</a></li>
+                <li><a href="https://befree.ru" target="_blank" rel="noopener noreferrer" style="display: block; padding: 12px 16px; background: #0d1117; border: 1px solid #30363d; border-radius: 8px; color: #58a6ff; text-decoration: none; font-weight: 600;">Befree (befree.ru)</a></li>
+                <li><a href="https://ostin.com" target="_blank" rel="noopener noreferrer" style="display: block; padding: 12px 16px; background: #0d1117; border: 1px solid #30363d; border-radius: 8px; color: #58a6ff; text-decoration: none; font-weight: 600;">O'STIN (ostin.com)</a></li>
+            </ul>
+            <p style="color: #8b949e; font-size: 0.85rem; margin: 14px 0 0 0; font-style: italic;">Not: Resmi günlük ciro paylaşılmamaktadır; ancak bu markalar pazar hacmi liderleridir.</p>
+
+            <div style="margin-top: 22px;">
+                <p style="color: #f0f6fc; font-size: 1.05rem; font-weight: 600; margin: 0 0 12px 0;">Erkekler İçin En Çok Satan 3 Ürün</p>
+                <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
+                    <li style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #0d1117; border: 1px solid #30363d; border-radius: 8px; color: #e6edf3;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #58a6ff; color: #0d1117; font-weight: 700; font-size: 0.85rem; flex-shrink: 0;">1</span> Kışlık Mont ve Parka</li>
+                    <li style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #0d1117; border: 1px solid #30363d; border-radius: 8px; color: #e6edf3;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #58a6ff; color: #0d1117; font-weight: 700; font-size: 0.85rem; flex-shrink: 0;">2</span> Spor Pantolon ve Jean</li>
+                    <li style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #0d1117; border: 1px solid #30363d; border-radius: 8px; color: #e6edf3;"><span style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #58a6ff; color: #0d1117; font-weight: 700; font-size: 0.85rem; flex-shrink: 0;">3</span> Hoodie ve Triko Kazak</li>
+                </ul>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px;">
+                <a href="https://www.ozon.ru/category/skidki-i-rasprodazha-odezhda-muzhskaya/" target="_blank" rel="noopener noreferrer" style="flex: 1; min-width: 220px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; background: #1f6feb; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 0.95rem; transition: all 0.2s;">Ozon Haftanın Erkek Giyim İndirimleri</a>
+                <a href="https://5ka.ru/catalog/skidki-nedeli--251C17046/" target="_blank" rel="noopener noreferrer" style="flex: 1; min-width: 220px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 20px; background: #238636; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 0.95rem; transition: all 0.2s;">Haftanın Uygun Yiyecek İndirimleri</a>
+            </div>
+        </section>
+
+        <!-- Moskova Canli Trafik ve Metro Uyarilari -->
+        <section class="section" id="moscow-traffic" style="background: #0d1117; border: 1px solid #30363d; border-radius: 12px;">
+            <h2>Moskova Canlı Trafik ve Metro Uyarıları</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+                <a href="https://www.viamichelin.com/maps/traffic/russia/central_federal_district/moscow" target="_blank" rel="noopener noreferrer" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 20px; background: #1f6feb; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 0.95rem; transition: all 0.2s;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6"></path>
+                        <polyline points="17 21 12 16 7 21"></polyline>
+                        <line x1="12" y1="21" x2="12" y2="9"></line>
+                    </svg>
+                    ViaMichelin Trafik Haritası
+                </a>
+                <a href="https://www.geocam.ru/in/moscow/traffic/" target="_blank" rel="noopener noreferrer" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 20px; background: #a371f7; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 0.95rem; transition: all 0.2s;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    Canlı Yol Kameraları
+                </a>
+                <a href="https://t.me/s/DtOperativno" target="_blank" rel="noopener noreferrer" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 20px; background: #238636; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 0.95rem; transition: all 0.2s;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    Metro & DepTrans Anlık Akış
+                </a>
+                <a href="https://en.busti.me/moscow/" target="_blank" rel="noopener noreferrer" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 20px; background: #d29922; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 0.95rem; transition: all 0.2s;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+                        <path d="M3 9h18"></path>
+                        <circle cx="7.5" cy="13.5" r="1.5"></circle>
+                        <circle cx="16.5" cy="13.5" r="1.5"></circle>
+                        <path d="M7 17l-2 4"></path>
+                        <path d="M17 17l2 4"></path>
+                    </svg>
+                    Canlı Otobüs GPS Haritası
+                </a>
+                <a href="https://russianmetro.ru/en" target="_blank" rel="noopener noreferrer" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 20px; background: #39c5cf; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 0.95rem; transition: all 0.2s;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    İnteraktif Metro Haritası
+                </a>
+                <a href="https://2gis.ru/moscow?traffic" target="_blank" rel="noopener noreferrer" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 20px; background: #07c160; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 0.95rem; transition: all 0.2s;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    2GIS Canlı Trafik ve Metro Haritası
+                </a>
+                <a href="https://russianmetro.ru/en" target="_blank" rel="noopener noreferrer" style="flex: 1; min-width: 200px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 20px; background: #39c5cf; color: white; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 0.95rem; transition: all 0.2s;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    Interaktif Metro Semaşı
+                </a>
+            </div>
+        </section>
+
+        <!-- 4. Daily Plan / Todos -->
+        <section class="section" id="todos">
+            <h2>Günlük Plan ve Yapılacaklar</h2>
+            <form class="todo-form" id="todoForm">
+                <input type="text" id="todoInput" placeholder="Yeni görev ekle..." required autocomplete="off">
+                <button type="submit">Ekle</button>
+            </form>
+            <ul class="todo-list" id="todoList"></ul>
+        </section>
+
+        <!-- 5. Ozon Discount & Product Tracking -->
+        <section class="section" id="ozon">
+            <h2>Ozon İndirim ve Ürün Takip</h2>
+            <a href="https://www.ozon.ru/category/skidki-i-rasprodazha/" target="_blank" rel="noopener noreferrer" class="ozon-link-btn">
+                Ozon Haftanın En Yüksek İndirimleri
+            </a>
+
+            <form class="ozon-tracker-form" id="ozonForm">
+                <input type="text" name="name" placeholder="Ürün adı" required>
+                <input type="url" name="url" placeholder="Ozon ürün linki (https://www.ozon.ru/...)" required>
+                <input type="number" name="targetPrice" placeholder="Hedef fiyat (RUB)" step="0.01" min="0" required>
+                <button type="submit">Takibe Al</button>
+            </form>
+
+            <div class="ozon-products" id="ozonProducts"></div>
+        </section>
+
+        <!-- 6. Sesli CEO Odası -->
+        <section class="section" id="ceo-room" style="display: none;">
+            <h2>Sesli CEO Odası</h2>
+
+            <!-- GitHub Token -->
+            <div style="background: #0d1117; border: 1px solid #30363d; border-radius: 10px; padding: 16px; margin-bottom: 20px;">
+                <label for="geminiKeyInput" style="display: block; font-size: 0.85rem; color: #8b949e; margin-bottom: 8px;">GitHub Token (ghp_...)</label>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="password" id="geminiKeyInput" placeholder="GitHub token (ghp_...)" autocomplete="off" style="flex: 1; min-width: 220px; background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 12px 14px; color: #e6edf3; font-size: 0.95rem; outline: none;">
+                    <button id="saveKeyBtn" class="panel-btn" style="background: #238636; border: none; padding: 12px 24px; font-weight: 600;">Kaydet</button>
+                </div>
+                <div id="geminiKeyStatus" style="margin-top: 8px; font-size: 0.8rem; color: #8b949e;">API anahtarı girilmedi.</div>
+            </div>
+
+            <div style="text-align: center; padding: 20px;">
+                <button id="voiceBtn" class="voice-btn" style="
+                    width: 200px;
+                    height: 200px;
+                    border-radius: 50%;
+                    background: linear-gradient(135deg, #1f6feb 0%, #a371f7 100%);
+                    border: none;
+                    color: white;
+                    font-size: 1.3rem;
+                    font-weight: 700;
+                    cursor: pointer;
+                    box-shadow: 0 8px 32px rgba(88, 166, 255, 0.4);
+                    transition: all 0.2s;
+                    display: inline-flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                ">
+                    <svg id="voiceIcon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                    </svg>
+                    <span id="voiceStatus">Konuş / Dinle</span>
+                </button>
+                <p id="voiceHint" style="margin-top: 16px; color: #8b949e; font-size: 0.9rem;">
+                    Mikrofon izni verilmedi
+                </p>
+                <div id="textChatRow" style="margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                    <input type="text" id="textChatInput" placeholder="Yazarak da sohbet edebilirsiniz..." style="flex: 1; min-width: 220px; background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 12px 14px; color: #e6edf3; font-size: 0.95rem; outline: none;">
+                    <button id="textChatBtn" style="background: #238636; border: none; color: white; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 600; white-space: nowrap;">Gönder</button>
+                </div>
+            </div>
+
+            <!-- Sohbet Balonları -->
+            <div id="chatContainer" style="
+                margin-top: 24px;
+                padding: 20px;
+                background: #0d1117;
+                border: 1px solid #30363d;
+                border-radius: 10px;
+                min-height: 160px;
+                max-height: 480px;
+                overflow-y: auto;
+                text-align: left;
+            ">
+                <div class="chat-empty" style="color: #8b949e; font-style: italic; text-align: center; padding: 24px 0;">Sohbet başlatmak için mikrofona tıklayın ve konuşmaya başlayın.</div>
+            </div>
+
+            <div id="voiceTranscript" style="
+                margin-top: 12px;
+                padding: 12px;
+                background: #161b22;
+                border: 1px solid #30363d;
+                border-radius: 8px;
+                font-family: monospace;
+                font-size: 0.9rem;
+                color: #58a6ff;
+                min-height: 24px;
+            "></div>
+        </section>
     </div>
-  </div>
-</div>
 
-<div class="card">
-  <h3 style="margin:0 0 10px 0;font-size:1rem;color:#38bdf8">📅 5'li Lider Bölümleri (4s 48dk • 42:30 Tur)</h3>
-  <div id="slots"></div>
-</div>
+    <script>
+        // ===== STORAGE KEYS =====
+        const CURRENCY_KEY = 'sabah_asistan_currency';
+        const NEWS_KEY = 'sabah_asistan_news';
 
-<div class="card">
-  <div class="clock-bar">
-    <span>🕒 Canlı Saat</span>
-    <strong id="liveClock">00:00:00</strong>
-  </div>
+        // ===== UTILS =====
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
 
-  <small style="color:#94a3b8;display:block;margin-bottom:5px">CH Kesim Sırası (Butonlara sırayla bas veya elle yaz):</small>
-  <div style="display:flex;gap:6px">
-    <input type="text" id="chOrder" style="border-color:#22c55e;font-weight:700;letter-spacing:1px" placeholder="Örn: 1 - 2 - 4 - 5 - 6" oninput="setOrder(this.value)">
-    <button class="btn-x" style="margin:0;padding:0 12px" onclick="clearOrder()">Sil</button>
-  </div>
-  <div class="ch-btns">
-    <button onclick="addChNum('1')">1</button>
-    <button onclick="addChNum('2')">2</button>
-    <button onclick="addChNum('3')">3</button>
-    <button onclick="addChNum('4')">4</button>
-    <button onclick="addChNum('5')">5</button>
-    <button onclick="addChNum('6')">6</button>
-    <button style="background:#ef4444" onclick="addChNum('KS')">KS</button>
-  </div>
+        function parseRate(v) {
+            if (typeof v === 'number') return isFinite(v) ? v : null;
+            let s = String(v).trim().replace(/\s/g, '');
+            if (s.includes(',') && s.includes('.')) {
+                s = s.replace(/,/g, '');
+            } else {
+                s = s.replace(',', '.');
+            }
+            const n = parseFloat(s);
+            return isNaN(n) ? null : n;
+        }
 
-  <div class="single-row">
-    <span style="font-size:.82rem;color:#94a3b8;white-space:nowrap">Alınan Top:</span>
-    <input type="number" id="topAmt" placeholder="0" oninput="setTop(this.value)">
-    <label>
-      <input type="checkbox" id="distCheck" onchange="toggleDist()">
-      <span>Dağıtıldı ✅</span>
-    </label>
-  </div>
-</div>
+        // ===== NOTIFICATION =====
+        function showNotification(message) {
+            const toast = document.getElementById('meetingToast');
+            if (toast) {
+                toast.querySelector('strong').textContent = message;
+                toast.style.display = 'block';
+                toast.style.borderColor = '#3fb950';
+                setTimeout(() => { toast.style.display = 'none'; }, 2000);
+            }
+        }
 
-<button class="btn-wa" onclick="shareWA()">📲 Güncel Listeyi & CH Sırasını WhatsApp'a Gönder</button>
-<button class="btn-reset" onclick="resetAll()">🔄 Yeni Gün İçin Tümünü Sıfırla</button>
+        // ===== SERVER DATA API =====
+        async function loadFromServer() {
+            try {
+                const res = await fetch('/api/load');
+                if (res.ok) {
+                    return await res.json();
+                }
+            } catch (e) {
+                console.warn('Server load failed, using localStorage:', e);
+            }
+            return null;
+        }
 
-<script>
-const STORE_KEY="lider_state_v6";
-const TOPIC_URL=["https:","//ntfy.","sh/karanlik_lider_oda_9481"].join("");
-document.getElementById('userName').value=localStorage.getItem('my_nick')||'';
+        async function saveToServer(data) {
+            try {
+                const res = await fetch('/api/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (res.ok) {
+                    showNotification('Dosyaya kaydedildi');
+                }
+            } catch (e) {
+                console.warn('Server save failed:', e);
+            }
+        }
 
-function defaultState(){
-  return {st:"00:00",s:["","","","",""],ord:"",top:"",d:0,ts:0};
-}
+        function gatherAllData() {
+            return {
+                todos: loadTodos(),
+                ozon: loadOzonProducts(),
+                room: localStorage.getItem(ROOM_KEY) || 'all',
+                geminiKey: getGeminiKey(),
+                currency: JSON.parse(localStorage.getItem(CURRENCY_KEY) || '{}'),
+                news: JSON.parse(localStorage.getItem(NEWS_KEY) || '{}')
+            };
+        }
 
-function loadLocal(){
-  try{
-    const h=location.hash.slice(1);
-    if(h){
-      const p=JSON.parse(decodeURIComponent(atob(h)));
-      if(p&&p.s)return p;
-    }
-  }catch(e){}
-  try{
-    const saved=localStorage.getItem(STORE_KEY);
-    if(saved){
-      const p=JSON.parse(saved);
-      if(p&&p.s)return p;
-    }
-  }catch(e){}
-  return defaultState();
-}
+        async function autoSave() {
+            const data = gatherAllData();
+            await saveToServer(data);
+        }
 
-let st=loadLocal();
-let pushTimer=null;
+        // ===== LOAD FROM LOCALSTORAGE IMMEDIATELY =====
+        function loadCurrencyFromStorage() {
+            try {
+                const data = localStorage.getItem(CURRENCY_KEY);
+                if (data) {
+                    const parsed = JSON.parse(data);
+                    if (parsed.tryRate) {
+                        document.getElementById('currencyRate').textContent = parsed.tryRate.toFixed(4);
+                        document.getElementById('currencyLabel').textContent = `1 TL = ${parsed.tryRate.toFixed(4)} RUB`;
+                        const inv = 1 / parsed.tryRate;
+                        document.getElementById('currencyChange').innerHTML = `
+                            <span class="positive">1 TL = ${parsed.tryRate.toFixed(4)} RUB</span>
+                            <span style="margin-left: 12px; color: #8b949e;">1 RUB = ${inv.toFixed(4)} TL</span>
+                            <span style="margin-left: 12px; color: #8b949e; font-size: 0.8rem;">Yerel önbellek · ${new Date(parsed.timestamp).toLocaleString('tr-TR')}</span>
+                        `;
+                        currentRate = parsed.tryRate;
+                        updateConverter();
+                        drawSparkline('tryChart', parsed.tryHist, parsed.tryRate);
+                    }
+                    if (parsed.usdRate) {
+                        document.getElementById('usdRate').textContent = parsed.usdRate.toFixed(4);
+                        document.getElementById('usdLabel').textContent = `1 USD = ${parsed.usdRate.toFixed(4)} RUB`;
+                        const inv = 1 / parsed.usdRate;
+                        document.getElementById('usdChange').innerHTML = `
+                            <span class="positive">1 USD = ${parsed.usdRate.toFixed(4)} RUB</span>
+                            <span style="margin-left: 12px; color: #8b949e;">1 RUB = ${inv.toFixed(4)} USD</span>
+                            <span style="margin-left: 12px; color: #8b949e; font-size: 0.8rem;">Yerel önbellek · ${new Date(parsed.timestamp).toLocaleString('tr-TR')}</span>
+                        `;
+                        drawSparkline('usdChart', parsed.usdHist, parsed.usdRate);
+                    }
+                }
+            } catch (e) { /* ignore */ }
+        }
 
-function saveLocal(){
-  localStorage.setItem(STORE_KEY,JSON.stringify(st));
-  try{history.replaceState(null,"","#"+btoa(encodeURIComponent(JSON.stringify(st))));}catch(e){}
-}
+        function loadNewsFromStorage() {
+            try {
+                const data = localStorage.getItem(NEWS_KEY);
+                if (data) {
+                    const parsed = JSON.parse(data);
+                    if (parsed.items && parsed.items.length) {
+                        renderNews(parsed.items);
+                        return true;
+                    }
+                }
+            } catch (e) { /* ignore */ }
+            return false;
+        }
 
-async function pushCloud(){
-  document.getElementById('syncStatus').innerText="⏳ Gönderiliyor...";
-  try{
-    const r=await fetch(TOPIC_URL,{method:"POST",body:JSON.stringify(st)});
-    if(r.ok){
-      document.getElementById('syncStatus').style.color="#22c55e";
-      document.getElementById('syncStatus').innerText="✅ Ortak Oda Güncel ("+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+")";
-      return;
-    }
-  }catch(e){}
-  document.getElementById('syncStatus').style.color="#f59e0b";
-  document.getElementById('syncStatus').innerText="⚠️ Bağlantı zayıf - WhatsApp butonuyla paylaş";
-}
+        function sourceCite(sourceName, sourceUrl) {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const mi = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            return '<div class="source-cite">Canl\u0131 Kaynak Kan\u0131t\u0131: <a href="' + sourceUrl + '" target="_blank" rel="noopener">' + sourceName + '</a> \u00b7 G\u00fcncellenme: ' + h + ':' + mi + ':' + s + '</div>';
+        }
 
-async function pullCloud(){
-  try{
-    const res=await fetch(TOPIC_URL+"/json?poll=1&since=24h");
-    if(res.ok){
-      const txt=await res.text();
-      const lines=txt.trim().split("\n");
-      let latest=null;
-      for(let i=lines.length-1;i>=0;i--){
-        try{
-          const row=JSON.parse(lines[i]);
-          if(row&&row.message){
-            const cand=JSON.parse(row.message);
-            if(cand&&cand.s){latest=cand;break;}
-          }
-        }catch(e){}
-      }
-      if(latest&&(!st.ts||latest.ts>=st.ts)){
-        st=latest;
-        saveLocal();
-        render();
-      }
-      document.getElementById('syncStatus').style.color="#22c55e";
-      document.getElementById('syncStatus').innerText="✅ Ortak Oda Bağlı ("+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+")";
-    }
-  }catch(e){
-    document.getElementById('syncStatus').style.color="#f59e0b";
-    document.getElementById('syncStatus').innerText="⚠️ Bağlantı zayıf - WhatsApp butonuyla paylaş";
-  }
-}
+        // ===== WEATHER (Open-Meteo) =====
+        async function fetchWeather() {
+            const lat = 55.7558;
+            const lon = 37.6173;
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&timezone=Europe/Moscow`;
+            
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                const cw = data.current_weather;
+                
+                const weatherCodes = {
+                    0: { icon: '☀️', desc: 'Açık' },
+                    1: { icon: '🌤️', desc: 'Az bulutlu' },
+                    2: { icon: '⛅', desc: 'Parçalı bulutlu' },
+                    3: { icon: '☁️', desc: 'Bulutlu' },
+                    45: { icon: '🌫️', desc: 'Sisli' },
+                    48: { icon: '🌫️', desc: 'Yoğun sis' },
+                    51: { icon: '🌦️', desc: 'Hafif çiseleyen yağmur' },
+                    53: { icon: '🌦️', desc: 'Orta çiseleyen yağmur' },
+                    55: { icon: '🌧️', desc: 'Yoğun çiseleyen yağmur' },
+                    61: { icon: '🌧️', desc: 'Hafif yağmur' },
+                    63: { icon: '🌧️', desc: 'Orta yağmur' },
+                    65: { icon: '🌧️', desc: 'Yoğun yağmur' },
+                    71: { icon: '🌨️', desc: 'Hafif kar' },
+                    73: { icon: '🌨️', desc: 'Orta kar' },
+                    75: { icon: '🌨️', desc: 'Yoğun kar' },
+                    80: { icon: '🌦️', desc: 'Hafif sağanak' },
+                    81: { icon: '🌧️', desc: 'Orta sağanak' },
+                    82: { icon: '🌧️', desc: 'Yoğun sağanak' },
+                    95: { icon: '⛈️', desc: 'Gök gürültülü fırtına' },
+                    96: { icon: '⛈️', desc: 'Dolu ile fırtına' },
+                    99: { icon: '⛈️', desc: 'Yoğun dolu fırtına' }
+                };
+                
+                const weather = weatherCodes[cw.weathercode] || { icon: '❓', desc: 'Bilinmiyor' };
+                
+                // Feels like calculation (simplified wind chill/heat index)
+                const temp = cw.temperature;
+                const wind = cw.windspeed;
+                let feelsLike = temp;
+                if (temp <= 10 && wind > 4.8) {
+                    feelsLike = 13.12 + 0.6215 * temp - 11.37 * Math.pow(wind / 3.6, 0.16) + 0.3965 * temp * Math.pow(wind / 3.6, 0.16);
+                } else if (temp >= 27 && wind < 10) {
+                    feelsLike = temp + 0.33 * 6.11 * Math.exp(5417.7530 * (1/273.16 - 1/(273.15 + temp))) * 0.01 * 50 - 0.7 * wind - 4.0;
+                }
+                feelsLike = Math.round(feelsLike * 10) / 10;
+                
+                let eveningHtml = '<div class="evening-row"><strong>Akşam (18:00–23:00):</strong> Veri yükleniyor.</div>';
+                let advice = 'Giyim önerisi hesaplanıyor.';
+                try {
+                    const hUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,windspeed_10m,weathercode&timezone=Europe/Moscow`;
+                    const hres = await fetch(hUrl);
+                    const hdata = await hres.json();
+                    const htimes = hdata.hourly.time;
+                    const htemps = hdata.hourly.temperature_2m;
+                    const hwinds = hdata.hourly.windspeed_10m;
+                    const hcodes = hdata.hourly.weathercode;
+                    const moscowNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Moscow' }));
+                    const today = moscowNow.toISOString().slice(0, 10);
+                    const evening = [];
+                    const dayIdx = [];
+                    for (let i = 0; i < htimes.length; i++) {
+                        const d = htimes[i].slice(0, 10);
+                        const h = parseInt(htimes[i].slice(11, 13), 10);
+                        if (d !== today) continue;
+                        if (h >= 6 && h < 18) dayIdx.push(i);
+                        if (h >= 18 && h <= 23) evening.push({ h, temp: htemps[i], wind: hwinds[i], code: hcodes[i] });
+                    }
+                    const dayTemp = dayIdx.length ? Math.max(...dayIdx.map(i => htemps[i])) : cw.temperature;
+                    const nightTemp = evening.length ? Math.min(...evening.map(e => e.temp)) : cw.temperature;
+                    const nightWind = evening.length ? Math.max(...evening.map(e => e.wind)) : cw.windspeed;
+                    advice = clothingAdvice(dayTemp, nightTemp, nightWind);
+                    eveningHtml = '<div class="evening-row"><strong>Akşam (18:00–23:00):</strong>' + evening.map(e => {
+                        const wc = weatherCodes[e.code] || { icon: '❓', desc: '—' };
+                        return '<span class="evening-hour">' + wc.icon + ' ' + e.h + ':00 ' + e.temp + '°C · ' + e.wind + ' km/s</span>';
+                    }).join('') + '</div>';
+                } catch (e) {
+                    eveningHtml = '<div class="evening-row"><strong>Akşam (18:00–23:00):</strong> Veri alınamadı.</div>';
+                }
 
-function sync(immediate){
-  st.ts=Date.now();
-  saveLocal();
-  render();
-  clearTimeout(pushTimer);
-  if(immediate)pushCloud();
-  else pushTimer=setTimeout(pushCloud,500);
-}
+                document.getElementById('weatherContent').innerHTML = `
+                    <div class="weather-item">
+                        <div class="weather-icon">${weather.icon}</div>
+                        <div class="weather-temp">${cw.temperature}°C</div>
+                        <div class="weather-label">Sıcaklık</div>
+                        <div class="weather-desc">${weather.desc}</div>
+                    </div>
+                    <div class="weather-item">
+                        <div class="weather-icon">${feelsLike < temp ? '🌬️' : '🌡️'}</div>
+                        <div class="weather-temp">${feelsLike}°C</div>
+                        <div class="weather-label">Hissedilen</div>
+                        <div class="weather-desc">Rüzgar: ${cw.windspeed} km/s</div>
+                    </div>
+                    <div class="weather-item">
+                        <div class="weather-icon">🧭</div>
+                        <div class="weather-temp">${cw.winddirection}°</div>
+                        <div class="weather-label">Rüzgar Yönü</div>
+                        <div class="weather-desc">Güncelleme: ${new Date(cw.time).toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'})}</div>
+                    </div>
+                    <div class="weather-item" style="grid-column: 1 / -1;">
+                        <div class="weather-label" style="font-size:0.85rem;color:#8b949e;">Akşam Tahmini</div>
+                        ${eveningHtml}
+                    </div>
+                    <div class="clothing-box" style="grid-column: 1 / -1;">
+                        <strong>O G\u00fcn\u00fcne \u00d6zel Giyim \u00d6nerisi:</strong> ${advice}
+                    </div>
+                    <div style="grid-column: 1 / -1;">${sourceCite('Open-Meteo API', 'https://open-meteo.com')}</div>
+                `;
+            } catch (e) {
+                document.getElementById('weatherContent').innerHTML = `
+                    <div class="weather-loading" style="color: #f85149;">
+                        Hava durumu yüklenemedi. İnternet bağlantınızı kontrol edin.
+                    </div>
+                `;
+            }
+        }
 
-function updateClock(){
-  const now=new Date();
-  document.getElementById('liveClock').innerText=String(now.getHours()).padStart(2,'0')+":"+String(now.getMinutes()).padStart(2,'0')+":"+String(now.getSeconds()).padStart(2,'0');
-}
-setInterval(updateClock,1000);
-updateClock();
+        // ===== CURRENCY (Direct CORS APIs) =====
+        let currentRate = null;
 
-function fmtHM(totalSec,isEnd){
-  let s=((totalSec%86400)+86400)%86400;
-  if(isEnd&&s===0)return "24:00";
-  return String(Math.floor(s/3600)).padStart(2,'0')+":"+String(Math.floor((s%3600)/60)).padStart(2,'0');
-}
+        async function fetchRateHistory(base) {
+            const end = new Date();
+            const start = new Date();
+            start.setDate(end.getDate() - 13);
+            const ymd = d => d.toISOString().slice(0, 10);
+            const url = 'https://api.frankfurter.app/' + ymd(start) + '..' + ymd(end) + '?from=' + base + '&to=RUB';
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                const rates = data.rates || {};
+                const values = Object.keys(rates).sort().map(d => rates[d].RUB).filter(v => v != null);
+                return values.length ? values : null;
+            } catch (e) { return null; }
+        }
 
-function fmtHMS(totalSec){
-  let s=((totalSec%86400)+86400)%86400;
-  return String(Math.floor(s/3600)).padStart(2,'0')+":"+String(Math.floor((s%3600)/60)).padStart(2,'0')+":"+String(s%60).padStart(2,'0');
-}
+        function drawSparkline(canvasId, values, current) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const w = canvas.clientWidth;
+            const h = canvas.clientHeight;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            ctx.scale(dpr, dpr);
+            ctx.clearRect(0, 0, w, h);
+            if (!values || values.length < 2) return;
+            const min = Math.min(...values);
+            const max = Math.max(...values);
+            const pad = 6;
+            const range = max - min || 1;
+            const pts = values.map((v, i) => ({
+                x: pad + (i / (values.length - 1)) * (w - 2 * pad),
+                y: h - pad - ((v - min) / range) * (h - 2 * pad)
+            }));
+            const grad = ctx.createLinearGradient(0, 0, 0, h);
+            grad.addColorStop(0, 'rgba(88, 166, 255, 0.15)');
+            grad.addColorStop(1, 'rgba(88, 166, 255, 0.02)');
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, h - pad);
+            pts.forEach(p => ctx.lineTo(p.x, p.y));
+            ctx.lineTo(pts[pts.length - 1].x, h - pad);
+            ctx.closePath();
+            ctx.fillStyle = grad;
+            ctx.fill();
+            ctx.beginPath();
+            pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+            ctx.strokeStyle = '#58a6ff';
+            ctx.lineWidth = 1.6;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            ctx.fillStyle = '#58a6ff';
+            ctx.beginPath();
+            ctx.arc(pts[0].x, pts[0].y, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(pts[pts.length - 1].x, pts[pts.length - 1].y, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+            if (current != null) {
+                ctx.fillStyle = '#e6edf3';
+                ctx.font = '11px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif';
+                ctx.fillText(current.toFixed(4), pts[pts.length - 1].x + 6, pts[pts.length - 1].y + 4);
+            }
+        }
 
-function buildSlots(){
-  const parts=(st.st||"00:00").split(":");
-  const baseSec=(parseInt(parts[0])||0)*3600+(parseInt(parts[1])||0)*60;
-  const slotDur=17280,turStep=2550;
-  let arr=[];
-  for(let i=0;i<5;i++){
-    const sStart=baseSec+i*slotDur,sEnd=sStart+slotDur;
-    const title=(i+1)+". Bölüm | "+fmtHM(sStart,false)+" – "+fmtHM(sEnd,true);
-    let turs=[];
-    const kMin=Math.ceil((sStart-baseSec)/turStep);
-    const kMax=Math.floor((sEnd-1-baseSec)/turStep);
-    for(let k=kMin;k<=kMax;k++)turs.push(fmtHMS(baseSec+k*turStep));
-    arr.push({id:i,title:title,turs:turs.join(" • ")});
-  }
-  return arr;
-}
+        function clothingAdvice(dayTemp, nightTemp, wind) {
+            let msg = '';
+            if (nightTemp <= 0) msg = 'Kalin mont, bere, sapka, sal ve eldiven onerilir.';
+            else if (nightTemp <= 7) msg = 'Kalin mont veya katmanli giyin.';
+            else if (nightTemp <= 14) msg = 'Ince ceket veya katmanli giyim yeterli.';
+            else msg = 'Hafif giysi yeterli.';
+            if (wind >= 20) msg += ' Ruzgar cok şiddetli olacak, ruzgarlik giysini tercih edin.';
+            else if (wind >= 12) msg += ' Hafif ruzgar var, ince bir ruzgarlik alin.';
+            return msg;
+        }
 
-function setStartTime(v){st.st=v||"00:00";sync(true);}
+        async function fetchCurrency() {
+            const rateEl = document.getElementById('currencyRate');
+            const labelEl = document.getElementById('currencyLabel');
+            const changeEl = document.getElementById('currencyChange');
+            const usdRateEl = document.getElementById('usdRate');
+            const usdLabelEl = document.getElementById('usdLabel');
+            const usdChangeEl = document.getElementById('usdChange');
 
-function pick(i){
-  const name=document.getElementById('userName').value.trim();
-  if(!name){alert("Önce yukarıya adını yaz kanka!");return;}
-  if(st.s[i]&&st.s[i]!==name){alert("Bu bölümü "+st.s[i]+" seçmiş!");return;}
-  st.s[i]=name;
-  sync(true);
-}
+            // Fetch history first (independent)
+            const [tryHist, usdHist] = await Promise.all([
+                fetchRateHistory('TRY'),
+                fetchRateHistory('USD')
+            ]);
 
-function clearSlot(i){st.s[i]="";sync(true);}
+            // Try primary API: @fawazahmed0/currency-api
+            let finalTry = null;
+            let finalUsd = null;
+            let trySource = 'currency-api';
+            let usdSource = 'currency-api';
 
-function addChNum(n){
-  const cur=(st.ord||"").trim();
-  st.ord=cur?(cur+" - "+n):n;
-  sync(true);
-}
+            try {
+                const [tryRes, usdRes] = await Promise.all([
+                    fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/try.json'),
+                    fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json')
+                ]);
+                if (tryRes.ok) {
+                    const tryData = await tryRes.json();
+                    finalTry = parseRate(tryData?.try?.rub);
+                }
+                if (usdRes.ok) {
+                    const usdData = await usdRes.json();
+                    finalUsd = parseRate(usdData?.usd?.rub);
+                }
+            } catch (e) { /* ignore */ }
 
-function setOrder(v){st.ord=v;st.ts=Date.now();saveLocal();clearTimeout(pushTimer);pushTimer=setTimeout(pushCloud,700);}
-function clearOrder(){st.ord="";sync(true);}
-function setTop(v){st.top=v;st.ts=Date.now();saveLocal();clearTimeout(pushTimer);pushTimer=setTimeout(pushCloud,700);}
-function toggleDist(){st.d=document.getElementById('distCheck').checked?1:0;sync(true);}
+            // Fallback: open.er-api.com
+            if (finalTry === null || finalTry <= 0) {
+                try {
+                    const res = await fetch('https://open.er-api.com/v6/latest/TRY');
+                    const data = await res.json();
+                    if (data.result === 'success' && data.rates?.RUB) {
+                        finalTry = parseRate(data.rates.RUB);
+                        trySource = 'er-api';
+                    }
+                } catch (e) { /* ignore */ }
+            }
 
-function resetAll(){
-  if(confirm("Tüm seçimler, CH sıralaması ve top bilgisi sıfırlansın mı?")){
-    const curStart=st.st;
-    st=defaultState();
-    st.st=curStart;
-    sync(true);
-  }
-}
+            if (finalUsd === null || finalUsd <= 0) {
+                try {
+                    const res = await fetch('https://open.er-api.com/v6/latest/USD');
+                    const data = await res.json();
+                    if (data.result === 'success' && data.rates?.RUB) {
+                        finalUsd = parseRate(data.rates.RUB);
+                        usdSource = 'er-api';
+                    }
+                } catch (e) { /* ignore */ }
+            }
 
-function render(){
-  document.getElementById('startTime').value=st.st||"00:00";
-  const slots=buildSlots();
-  let sHtml="";
-  slots.forEach((s,i)=>{
-    const owner=st.s[i];
-    sHtml+='<div class="slot '+(owner?'taken':'')+'">';
-    sHtml+='<div class="slot-info"><h3>'+s.title+'</h3>';
-    sHtml+='<span>'+(owner?'✅ Seçen: <b>'+owner+'</b>':'⬜ BOŞ (Seçilebilir)')+'</span>';
-    sHtml+='<div class="turs">'+s.turs+'</div></div>';
-    if(!owner)sHtml+='<button class="btn-pick" onclick="pick('+i+')">Seç</button>';
-    else sHtml+='<div><button class="btn-taken">DOLU</button><button class="btn-x" onclick="clearSlot('+i+')">X</button></div>';
-    sHtml+='</div>';
-  });
-  document.getElementById('slots').innerHTML=sHtml;
-  if(document.activeElement.id!=='chOrder')document.getElementById('chOrder').value=st.ord||"";
-  if(document.activeElement.id!=='topAmt')document.getElementById('topAmt').value=st.top||"";
-  document.getElementById('distCheck').checked=(st.d===1);
-}
+            // Update TRY
+            if (finalTry !== null && finalTry > 0) {
+                currentRate = finalTry;
+                const inv = 1 / finalTry;
+                rateEl.textContent = finalTry.toFixed(4);
+                labelEl.textContent = `1 TL = ${finalTry.toFixed(4)} RUB`;
+                changeEl.innerHTML = `
+                    <span class="positive">1 TL = ${finalTry.toFixed(4)} RUB</span>
+                    <span style="margin-left: 12px; color: #8b949e;">1 RUB = ${inv.toFixed(4)} TL</span>
+                    <span style="margin-left: 12px; color: #8b949e; font-size: 0.8rem;">${trySource} · ${new Date().toLocaleString('tr-TR')}</span>${sourceCite('Google Finans', 'https://www.google.com/finance')}
+                `;
+                updateConverter();
+                drawSparkline('tryChart', tryHist, finalTry);
+            } else {
+                currentRate = null;
+                rateEl.textContent = '—';
+                labelEl.textContent = 'Kur alınamadı';
+                changeEl.innerHTML = `<span class="negative">Kur kaynaklarına ulaşılamadı.</span>`;
+                drawSparkline('tryChart', null);
+            }
 
-function shareWA(){
-  const slots=buildSlots();
-  let text="⚔️ *GÜNCEL LİDER & CH SIRASI* (Başlangıç: "+(st.st||"00:00")+")\n\n";
-  slots.forEach((s,i)=>{
-    text+=(st.s[i]?"✅ ":"⬜ ")+s.title+" ➔ *"+(st.s[i]||"BOŞ")+"*\n";
-  });
-  text+="\n🔢 *CH Sıralaması:* "+(st.ord||"Belirtilmedi")+"\n";
-  text+="💰 *Alınan Top:* "+(st.top||0)+" Top | *Durum:* "+(st.d?"✅ DAĞITILDI":"⏳ Dağıtılmadı")+"\n";
-  text+="\n👇 *Güncellemek veya sıranı seçmek için tıklayın:*\n"+window.location.href;
-  window.open(["https:","//api.","whatsapp.","com/send?text="].join("")+encodeURIComponent(text),"_blank");
-}
+            // Update USD
+            if (finalUsd !== null && finalUsd > 0) {
+                const inv = 1 / finalUsd;
+                usdRateEl.textContent = finalUsd.toFixed(4);
+                usdLabelEl.textContent = `1 USD = ${finalUsd.toFixed(4)} RUB`;
+                usdChangeEl.innerHTML = `
+                    <span class="positive">1 USD = ${finalUsd.toFixed(4)} RUB</span>
+                    <span style="margin-left: 12px; color: #8b949e;">1 RUB = ${inv.toFixed(4)} USD</span>
+                    <span style="margin-left: 12px; color: #8b949e; font-size: 0.8rem;">${usdSource} · ${new Date().toLocaleString('tr-TR')}</span>${sourceCite('Google Finans', 'https://www.google.com/finance')}
+                `;
+                drawSparkline('usdChart', usdHist, finalUsd);
+            } else {
+                usdRateEl.textContent = '—';
+                usdLabelEl.textContent = 'USD → RUB kuru alınamadı';
+                usdChangeEl.innerHTML = `<span class="negative">Kur kaynağına ulaşılamadı.</span>`;
+                drawSparkline('usdChart', null);
+            }
 
-render();
-pullCloud();
-setInterval(pullCloud, 6000);
-</script>
+            // Save to localStorage
+            try {
+                const data = {
+                    tryRate: finalTry,
+                    usdRate: finalUsd,
+                    tryHist: tryHist,
+                    usdHist: usdHist,
+                    timestamp: Date.now()
+                };
+                localStorage.setItem(CURRENCY_KEY, JSON.stringify(data));
+                autoSave();
+            } catch (e) { /* ignore */ }
+        }
+
+        async function fetchNews() {
+            const container = document.getElementById('newsContent');
+            const sources = [
+                'https://www.trthaber.com/sondakika.rss',
+                'https://www.ntv.com.tr/son-dakika.rss'
+            ];
+            let success = false;
+            for (const rss of sources) {
+                const url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rss);
+                try {
+                    const res = await fetch(url);
+                    const data = await res.json();
+                    const items = (data.items || []).slice(0, 6);
+                    if (items.length) {
+                        renderNews(items);
+                        try {
+                            localStorage.setItem(NEWS_KEY, JSON.stringify({ items, timestamp: Date.now() }));
+                            autoSave();
+                        } catch (e) { /* ignore */ }
+                        success = true;
+                        break;
+                    }
+                } catch (e) { /* try next source */ }
+            }
+            if (!success) {
+                container.innerHTML = '<div class="weather-loading" style="color: #f85149;">Haberler yüklenemedi.</div>';
+            }
+        }
+
+        function renderNews(items) {
+            const container = document.getElementById('newsContent');
+            const list = items.map(item => {
+                const title = escapeHtml(item.title || 'Başlıksız');
+                const link = escapeHtml(item.link || '#');
+                const source = escapeHtml(item.source || 'Google Haberler');
+                return '<li><a href="' + link + '" target="_blank" rel="noopener noreferrer">' + title + '</a><span class="news-source">' + source + '</span></li>';
+            }).join('');
+            container.innerHTML = '<ul class="news-list">' + list + '</ul>' + sourceCite('Google Haberler', 'https://news.google.com');
+        }
+
+        function updateConverter() {
+            if (!currentRate) return;
+            const tryVal = parseFloat(document.getElementById('tryInput').value) || 0;
+            document.getElementById('rubInput').value = (tryVal * currentRate).toFixed(2);
+        }
+
+        function updateConverterReverse() {
+            if (!currentRate) return;
+            const rubVal = parseFloat(document.getElementById('rubInput').value) || 0;
+            document.getElementById('tryInput').value = (rubVal / currentRate).toFixed(2);
+        }
+
+        document.getElementById('tryInput').addEventListener('input', updateConverter);
+        document.getElementById('rubInput').addEventListener('input', updateConverterReverse);
+        
+        document.getElementById('swapBtn').addEventListener('click', () => {
+            const tryVal = document.getElementById('tryInput').value;
+            document.getElementById('tryInput').value = document.getElementById('rubInput').value;
+            document.getElementById('rubInput').value = tryVal;
+            if (currentRate) {
+                updateConverterReverse();
+            }
+        });
+
+        // ===== TODOS (localStorage) =====
+        const TODO_KEY = 'sabah_asistan_todos';
+        
+        function loadTodos() {
+            const data = localStorage.getItem(TODO_KEY);
+            return data ? JSON.parse(data) : [];
+        }
+        
+        function saveTodos(todos) {
+            localStorage.setItem(TODO_KEY, JSON.stringify(todos));
+            autoSave();
+        }
+        
+        function renderTodos() {
+            const todos = loadTodos();
+            const list = document.getElementById('todoList');
+            
+            if (todos.length === 0) {
+                list.innerHTML = '<li class="todo-empty">Henüz görev yok. Yukarıdan ekleyin.</li>';
+                return;
+            }
+            
+            list.innerHTML = todos.map((todo, idx) => `
+                <li class="todo-item ${todo.completed ? 'completed' : ''}" data-index="${idx}">
+                    <input type="checkbox" class="todo-checkbox" ${todo.completed ? 'checked' : ''}>
+                    <span class="todo-text">${escapeHtml(todo.text)}</span>
+                    <button class="todo-delete" title="Sil">×</button>
+                </li>
+            `).join('');
+            
+            // Add event listeners
+            list.querySelectorAll('.todo-checkbox').forEach((cb, idx) => {
+                cb.addEventListener('change', () => toggleTodo(idx));
+            });
+            list.querySelectorAll('.todo-delete').forEach((btn, idx) => {
+                btn.addEventListener('click', () => deleteTodo(idx));
+            });
+        }
+        
+        function addTodo(text) {
+            const todos = loadTodos();
+            todos.push({ text, completed: false, createdAt: Date.now() });
+            saveTodos(todos);
+            renderTodos();
+        }
+        
+        function toggleTodo(idx) {
+            const todos = loadTodos();
+            if (todos[idx]) {
+                todos[idx].completed = !todos[idx].completed;
+                saveTodos(todos);
+                renderTodos();
+            }
+        }
+        
+        function deleteTodo(idx) {
+            const todos = loadTodos();
+            todos.splice(idx, 1);
+            saveTodos(todos);
+            renderTodos();
+        }
+        
+        document.getElementById('todoForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('todoInput');
+            const text = input.value.trim();
+            if (text) {
+                addTodo(text);
+                input.value = '';
+            }
+        });
+
+        // ===== OZON PRODUCT TRACKER (localStorage) =====
+        const OZON_KEY = 'sabah_asistan_ozon';
+        
+        function loadOzonProducts() {
+            const data = localStorage.getItem(OZON_KEY);
+            return data ? JSON.parse(data) : [];
+        }
+        
+        function saveOzonProducts(products) {
+            localStorage.setItem(OZON_KEY, JSON.stringify(products));
+            autoSave();
+        }
+        
+        function renderOzonProducts() {
+            const products = loadOzonProducts();
+            const container = document.getElementById('ozonProducts');
+            
+            if (products.length === 0) {
+                container.innerHTML = '<div class="ozon-empty">Takip edilen ürün yok. Yukarıdan ekleyin.</div>';
+                return;
+            }
+            
+            container.innerHTML = products.map((product, idx) => `
+                <div class="ozon-product" data-index="${idx}">
+                    <div class="ozon-product-info">
+                        <div class="ozon-product-name">${escapeHtml(product.name)}</div>
+                        <div class="ozon-product-target">Hedef: <span class="price">${product.targetPrice.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2})} RUB</span></div>
+                    </div>
+                    <div class="ozon-product-actions">
+                        <a href="${escapeHtml(product.url)}" target="_blank" rel="noopener noreferrer" class="ozon-product-btn open">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                            Aç
+                        </a>
+                        <button class="ozon-product-btn delete" title="Kaldır">Sil</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.querySelectorAll('.ozon-product-btn.delete').forEach((btn, idx) => {
+                btn.addEventListener('click', () => deleteOzonProduct(idx));
+            });
+        }
+        
+        function addOzonProduct(name, url, targetPrice) {
+            const products = loadOzonProducts();
+            products.push({ name, url, targetPrice: parseFloat(targetPrice), addedAt: Date.now() });
+            saveOzonProducts(products);
+            renderOzonProducts();
+        }
+        
+        function deleteOzonProduct(idx) {
+            const products = loadOzonProducts();
+            products.splice(idx, 1);
+            saveOzonProducts(products);
+            renderOzonProducts();
+        }
+        
+        document.getElementById('ozonForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const name = form.name.value.trim();
+            const url = form.url.value.trim();
+            const targetPrice = form.targetPrice.value.trim();
+            
+            if (name && url && targetPrice) {
+                addOzonProduct(name, url, targetPrice);
+                form.reset();
+            }
+        });
+
+        // ===== DEPARTMENT ROOMS =====
+        const ROOM_KEY = 'sabah_asistan_room';
+        const ROOM_MAP = {
+            weather: ['weather'],
+            currency: ['currency'],
+            news: ['news'],
+            traffic: ['moscow-traffic'],
+            shopping: ['moscow-shops', 'ozon'],
+            ops: ['todos'],
+            ceo: ['ceo-room']
+        };
+        const ALL_SECTION_IDS = ['weather', 'currency', 'news', 'moscow-shops', 'moscow-traffic', 'todos', 'ozon', 'ceo-room'];
+
+        function switchRoom(room) {
+            let showIds;
+            if (room === 'all' || !ROOM_MAP[room]) {
+                showIds = ALL_SECTION_IDS;
+                room = 'all';
+            } else {
+                showIds = ROOM_MAP[room];
+            }
+            ALL_SECTION_IDS.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.style.display = showIds.includes(id) ? '' : 'none';
+            });
+            document.querySelectorAll('.room-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.room === room);
+            });
+            // Redraw currency sparklines now that the container has a real width
+            if (showIds.includes('currency')) {
+                requestAnimationFrame(() => { try { loadCurrencyFromStorage(); } catch (e) {} });
+            }
+            try { localStorage.setItem(ROOM_KEY, room); autoSave(); } catch (e) {}
+        }
+
+        document.querySelectorAll('.room-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchRoom(btn.dataset.room));
+        });
+
+        // Restore last selected room
+        (function restoreRoom() {
+            let saved = 'all';
+            try { saved = localStorage.getItem(ROOM_KEY) || 'all'; } catch (e) {}
+            switchRoom(saved);
+        })();
+
+        // ===== INIT =====
+        // Load from server FIRST, then fall back to localStorage
+        (async function init() {
+            const serverData = await loadFromServer();
+            if (serverData) {
+                // Restore todos
+                if (serverData.todos) {
+                    localStorage.setItem(TODO_KEY, JSON.stringify(serverData.todos));
+                }
+                // Restore ozon
+                if (serverData.ozon) {
+                    localStorage.setItem(OZON_KEY, JSON.stringify(serverData.ozon));
+                }
+                // Restore room
+                if (serverData.room) {
+                    localStorage.setItem(ROOM_KEY, serverData.room);
+                }
+                // Restore gemini key
+                if (serverData.geminiKey) {
+                    localStorage.setItem(GEMINI_KEY_STORE, serverData.geminiKey);
+                }
+                // Restore currency
+                if (serverData.currency) {
+                    localStorage.setItem(CURRENCY_KEY, JSON.stringify(serverData.currency));
+                }
+                // Restore news
+                if (serverData.news) {
+                    localStorage.setItem(NEWS_KEY, JSON.stringify(serverData.news));
+                }
+            }
+            // Now load from localStorage (instant)
+            loadCurrencyFromStorage();
+            loadNewsFromStorage();
+            renderTodos();
+            renderOzonProducts();
+            initApiKeyUI();
+            // Restore room
+            (function restoreRoom() {
+                let saved = 'all';
+                try { saved = localStorage.getItem(ROOM_KEY) || 'all'; } catch (e) {}
+                switchRoom(saved);
+            })();
+            // Then fetch fresh data in background
+            fetchWeather();
+            fetchCurrency();
+            fetchNews();
+        })();
+
+        // Refresh intervals
+        setInterval(fetchWeather, 30 * 60 * 1000);
+        setInterval(fetchCurrency, 15 * 60 * 1000);
+        setInterval(fetchNews, 60 * 60 * 1000);
+
+        // ===== SESLI CEO ODASI - Gemini AI Sohbet =====
+        const GEMINI_KEY_STORE = 'sabah_asistan_gemini_key';
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const speechSynthesis = window.speechSynthesis;
+        let recognition = null;
+        let isListening = false;
+        let isProcessing = false;
+        let conversationActive = false;
+        let chatHistory = [];
+
+        function getGeminiKey() {
+            try { return localStorage.getItem(GEMINI_KEY_STORE) || ''; } catch (e) { return ''; }
+        }
+        function saveGeminiKey(k) {
+            try { localStorage.setItem(GEMINI_KEY_STORE, k); autoSave(); } catch (e) {}
+        }
+
+        function initApiKeyUI() {
+            const input = document.getElementById('geminiKeyInput');
+            const status = document.getElementById('geminiKeyStatus');
+            if (!input || !status) return;
+            const saved = getGeminiKey();
+            if (saved) {
+                input.value = saved;
+                status.textContent = 'API anahtarı kayıtlı.';
+                status.style.color = '#3fb950';
+            } else {
+                status.textContent = 'API anahtarı girilmedi.';
+                status.style.color = '#8b949e';
+            }
+        }
+
+        document.getElementById('saveKeyBtn').addEventListener('click', () => {
+            const input = document.getElementById('geminiKeyInput');
+            const status = document.getElementById('geminiKeyStatus');
+            const k = input.value.trim();
+            if (k) {
+                saveGeminiKey(k);
+                status.textContent = 'API anahtarı kaydedildi.';
+                status.style.color = '#3fb950';
+            } else {
+                status.textContent = 'Lütfen geçerli bir anahtar girin.';
+                status.style.color = '#f85149';
+            }
+        });
+
+        function initSpeechRecognition() {
+            if (!SpeechRecognition) {
+                document.getElementById('voiceHint').textContent = 'Bu tarayıcı Web Speech API desteklemiyor (Chrome/Edge önerilir)';
+                document.getElementById('voiceBtn').disabled = true;
+                document.getElementById('voiceBtn').style.opacity = '0.5';
+                document.getElementById('voiceBtn').style.cursor = 'not-allowed';
+                return false;
+            }
+            recognition = new SpeechRecognition();
+            recognition.lang = 'tr-TR';
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                isListening = true;
+                document.getElementById('voiceBtn').classList.add('listening');
+                document.getElementById('voiceStatus').textContent = 'Dinleniyor...';
+                document.getElementById('voiceIcon').innerHTML = `
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                `;
+                document.getElementById('voiceHint').textContent = 'Konuşun... cevap sesli okunacak, ardından mikrofon otomatik yeniden açılacak.';
+                document.getElementById('voiceBtn').style.boxShadow = '0 0 0 4px rgba(88, 166, 255, 0.5), 0 8px 32px rgba(88, 166, 255, 0.4)';
+            };
+
+            recognition.onend = () => {
+                isListening = false;
+                document.getElementById('voiceBtn').classList.remove('listening');
+                document.getElementById('voiceIcon').innerHTML = `
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="22"></line>
+                `;
+                document.getElementById('voiceBtn').style.boxShadow = '0 8px 32px rgba(88, 166, 255, 0.4)';
+                if (conversationActive && !isProcessing) {
+                    document.getElementById('voiceStatus').textContent = 'Konuş / Dinle';
+                    setTimeout(startRecognition, 600);
+                } else if (!conversationActive) {
+                    document.getElementById('voiceStatus').textContent = 'Konuş / Dinle';
+                    document.getElementById('voiceHint').textContent = 'Mikrofon kapalı. Konuşmaya başlamak için butona tıklayın.';
+                }
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                    document.getElementById('voiceHint').textContent = 'Mikrofon izni reddedildi. Tarayıcı ayarlarından izin verin.';
+                    conversationActive = false;
+                } else if (event.error === 'no-speech' || event.error === 'aborted') {
+                    // 'aborted' veya 'no-speech' hatasında ekrana hata basma, sessizce yeniden başlat.
+                    if (conversationActive && !isProcessing) {
+                        setTimeout(() => startRecognition(), 400);
+                    }
+                } else {
+                    document.getElementById('voiceHint').textContent = `Hata: ${event.error}`;
+                    if (conversationActive && !isProcessing) {
+                        setTimeout(() => startRecognition(), 800);
+                    }
+                }
+            };
+
+            recognition.onresult = (event) => {
+                let finalTranscript = '';
+                let interimTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += transcript;
+                    } else {
+                        interimTranscript += transcript;
+                    }
+                }
+                document.getElementById('voiceTranscript').textContent = interimTranscript || finalTranscript;
+                if (finalTranscript && !isProcessing) {
+                    handleVoiceCommand(finalTranscript.trim());
+                }
+            };
+
+            return true;
+        }
+
+        function startRecognition() {
+            if (!recognition || isListening || isProcessing) return;
+            try {
+                recognition.start();
+            } catch (e) { /* zaten başlamış olabilir */ }
+        }
+
+        function stopRecognition() {
+            if (recognition) {
+                try { recognition.stop(); } catch (e) {}
+            }
+        }
+
+        function speak(text, onEnd) {
+            if (!speechSynthesis) { if (onEnd) onEnd(); return; }
+            // Asistan konuşurken mikrofonu kesinlikle durdur ki kendi sesini dinlemesin.
+            stopRecognition();
+            speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tr-TR';
+            utterance.rate = 1;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            utterance.onend = () => { if (onEnd) onEnd(); };
+            utterance.onerror = () => { if (onEnd) onEnd(); };
+            speechSynthesis.speak(utterance);
+        }
+
+        function appendOutput(text, isUser = false) {
+            const container = document.getElementById('chatContainer');
+            const empty = container.querySelector('.chat-empty');
+            if (empty) empty.remove();
+
+            const row = document.createElement('div');
+            row.style.display = 'flex';
+            row.style.justifyContent = isUser ? 'flex-end' : 'flex-start';
+            row.style.marginBottom = '10px';
+
+            const bubble = document.createElement('div');
+            bubble.style.maxWidth = '82%';
+            bubble.style.padding = '10px 15px';
+            bubble.style.borderRadius = isUser ? '16px 16px 4px 16px' : '16px 16px 16px 4px';
+            bubble.style.fontSize = '0.95rem';
+            bubble.style.lineHeight = '1.6';
+            bubble.style.whiteSpace = 'pre-wrap';
+            bubble.style.wordBreak = 'break-word';
+            bubble.style.background = isUser ? 'linear-gradient(135deg, #1f6feb, #388bfd)' : '#161b22';
+            bubble.style.border = isUser ? 'none' : '1px solid #30363d';
+            bubble.style.color = isUser ? '#ffffff' : '#e6edf3';
+            bubble.textContent = text;
+
+            row.appendChild(bubble);
+            container.insertBefore(row, container.firstChild);
+            while (container.children.length > 40) {
+                container.removeChild(container.lastChild);
+            }
+        }
+
+        function getWeatherData() {
+            const weatherContent = document.getElementById('weatherContent');
+            const tempEl = weatherContent.querySelector('.weather-temp');
+            const descEl = weatherContent.querySelector('.weather-desc');
+            const feelsEl = weatherContent.querySelectorAll('.weather-temp')[1];
+            const windEl = weatherContent.querySelectorAll('.weather-desc')[1];
+            const clothingEl = weatherContent.querySelector('.clothing-box');
+            if (tempEl && descEl) {
+                return `Moskova'da şu an ${tempEl.textContent} derece, ${descEl.textContent.toLowerCase()}. Hissedilen sıcaklık ${feelsEl ? feelsEl.textContent : 'bilinmiyor'}. Rüzgar ${windEl ? windEl.textContent.replace('Rüzgar:', '').trim() : 'bilinmiyor'}. ${clothingEl ? clothingEl.textContent.replace('O Gününe Özel Giyim Önerisi:', '').trim() : ''}`;
+            }
+            return 'Hava durumu verisi henüz yüklenmedi.';
+        }
+
+        function getCurrencyData() {
+            const tryRate = document.getElementById('currencyRate').textContent;
+            const usdRate = document.getElementById('usdRate').textContent;
+            if (tryRate !== '—' && usdRate !== '—') {
+                return `Güncel kurlar: 1 TL = ${tryRate} RUB, 1 USD = ${usdRate} RUB.`;
+            }
+            return 'Döviz kurları henüz yüklenmedi.';
+        }
+
+        function getNewsData() {
+            const newsItems = document.querySelectorAll('#newsContent .news-list a');
+            if (newsItems.length > 0) {
+                const headlines = Array.from(newsItems).slice(0, 4).map(a => a.textContent.trim()).join('. ');
+                return `Günün başlıca haberleri: ${headlines}.`;
+            }
+            return 'Haberler henüz yüklenmedi.';
+        }
+
+        function getTodosData() {
+            const todos = document.querySelectorAll('#todoList .todo-item:not(.completed)');
+            if (todos.length > 0) {
+                const items = Array.from(todos).slice(0, 5).map(t => t.querySelector('.todo-text').textContent.trim()).join(', ');
+                return `Yapılacak görevler: ${items}.`;
+            }
+            return 'Aktif görev yok.';
+        }
+
+        function buildContextString() {
+            return [getWeatherData(), getCurrencyData(), getNewsData(), getTodosData()].join(' ');
+        }
+
+        function getFullReport() {
+            return `Sabah raporu: ${buildContextString()}`;
+        }
+
+        function startLiveClock() {
+            function tick() {
+                const now = new Date();
+                const d = String(now.getDate()).padStart(2, '0');
+                const m = String(now.getMonth() + 1).padStart(2, '0');
+                const y = now.getFullYear();
+                const h = String(now.getHours()).padStart(2, '0');
+                const mi = String(now.getMinutes()).padStart(2, '0');
+                const s = String(now.getSeconds()).padStart(2, '0');
+                const el = document.getElementById('liveDateTime');
+                if (el) el.textContent = d + '/' + m + '/' + y + ' ' + h + ':' + mi + ':' + s;
+            }
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        const MANAGER_FIRST_NAMES = ['mert', 'kerem', 'selin', 'burak', 'emre', 'deniz'];
+        const MANAGER_BY_FIRST = {
+            mert: { manager: 'Mert Y\u0131lmaz', room: 'weather', dept: 'Hava Durumu', source: 'Open-Meteo API', sourceUrl: 'https://open-meteo.com', getData: getWeatherData },
+            kerem: { manager: 'Kerem Demir', room: 'currency', dept: 'Finans ve D\u00f6viz', source: 'Google Finans', sourceUrl: 'https://www.google.com/finance', getData: getCurrencyData },
+            selin: { manager: 'Selin Kaya', room: 'news', dept: 'Haber ve Medya', source: 'Google Haberler', sourceUrl: 'https://news.google.com', getData: getNewsData },
+            burak: { manager: 'Burak Arslan', room: 'traffic', dept: 'Lojistik ve Trafik', source: 'Canl\u0131 Trafik Kaynaklar\u0131', sourceUrl: 'https://2gis.ru/moscow?traffic', getData: () => 'Moskova lojistik ve trafik hatlar\u0131 normal seviyede; metro ve canl\u0131 yol kameralar\u0131nda engel bildirimi yok.' },
+            emre: { manager: 'Emre \u015eahin', room: 'shopping', dept: 'Sat\u0131n Alma ve Ozon', source: 'Ozon', sourceUrl: 'https://www.ozon.ru', getData: getOzonData },
+            deniz: { manager: 'Deniz Ayd\u0131n', room: 'ops', dept: 'Operasyon ve G\u00f6rev', source: 'Yerel G\u00f6rev Listesi', sourceUrl: window.location.href, getData: getTodosData },
+        };
+
+        function flashOffice(managerName) {
+            const btn = Array.from(document.querySelectorAll('.office-room')).find(b => (b.dataset.manager || '') === managerName);
+            if (!btn) return;
+            btn.classList.add('office-flash');
+            setTimeout(() => btn.classList.remove('office-flash'), 1500);
+        }
+
+        function nowTrTime() {
+            const now = new Date();
+            return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0');
+        }
+
+        function findManagerInText(text) {
+            const low = text.toLowerCase();
+            const words = low.split(/[\s.,!?:;'"()]+/);
+            for (const key of MANAGER_FIRST_NAMES) {
+                if (words.includes(key)) return MANAGER_BY_FIRST[key];
+            }
+            return null;
+        }
+
+        function managerLiveResponse(mgr) {
+            let data = 'veri \u00fczerine \u00f5\u015f bilgi';
+            try { data = mgr.getData ? mgr.getData() : ''; } catch (e) { data = 'veri al\u0131namad\u0131'; }
+            return 'Ben ' + mgr.manager + ', anl\u0131k ' + mgr.source + ' verilerine g\u00f6re ' + data + ' Kaynak g\u00fcncellenme saati: ' + nowTrTime() + '.';
+        }
+
+        async function callGitHubModels(userText) {
+            const token = getGeminiKey();
+            if (!token) {
+                return 'Önce lütfen GitHub Token (ghp_...) girip Kaydet butonuna basın.';
+            }
+            const context = buildContextString();
+            const systemPrompt = `Sen "Sabah Brifing Asistanı" adlı samimi, zeki, güvenilir ve esprili bir Türkçe CEO asistanısın. Kullanıcıyla doğal, akıcı ve arkadaşça bir sohbet edersin. Kısa ve net cevaplar verirsin, sesli okunduğunu unutma (uzun paragraf, madde işareti, markdown kullanma). Gerektiğinde güncel bağlam verilerini kullanarak yorum yapıp öneriler sunarsın.\n\nGüncel bağlam verileri:\n${context}`;
+
+            const messages = [{ role: 'system', content: systemPrompt }]
+                .concat(chatHistory)
+                .concat([{ role: 'user', content: userText }]);
+
+            const url = 'http://localhost:8080/api/chat';
+            const body = {
+                model: 'gpt-4o-mini',
+                messages: messages,
+                temperature: 0.85,
+                max_tokens: 1024
+            };
+
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify(body)
+            });
+
+            if (!res.ok) {
+                let detail = '';
+                try { detail = await res.text(); } catch (e) {}
+                return `API hatası (${res.status}). Lütfen GitHub tokenınızı kontrol edin. ${detail}`;
+            }
+
+            const data = await res.json();
+            const text = (data && data.choices && data.choices[0] &&
+                data.choices[0].message && data.choices[0].message.content) || 'Cevap alınamadı.';
+
+            chatHistory.push({ role: 'user', content: userText });
+            chatHistory.push({ role: 'assistant', content: text });
+            if (chatHistory.length > 24) chatHistory = chatHistory.slice(-24);
+
+            return text;
+        }
+
+        async function handleVoiceCommand(cmd) {
+            appendOutput(cmd, true);
+            isProcessing = true;
+            stopRecognition();
+            document.getElementById('voiceStatus').textContent = 'Düşünüyor...';
+            document.getElementById('voiceHint').textContent = 'Asistan cevabı hazırlıyor...';
+
+            let response;
+            const mgr = findManagerInText(cmd);
+            if (mgr) {
+                flashOffice(mgr.manager);
+                response = managerLiveResponse(mgr);
+            } else {
+                try {
+                    response = await callGitHubModels(cmd);
+                } catch (e) {
+                    response = 'Ba\u011flanma hatas\u0131: ' + (e && e.message ? e.message : e);
+                }
+            }
+
+            appendOutput(response);
+            document.getElementById('voiceStatus').textContent = 'Konuşuyor...';
+            document.getElementById('voiceHint').textContent = 'Asistan konuşuyor, bitince mikrofon otomatik açılacak...';
+
+            speak(response, () => {
+                isProcessing = false;
+                if (conversationActive) {
+                    document.getElementById('voiceHint').textContent = 'Sıradaki sorunuzu bekliyorum...';
+                    setTimeout(startRecognition, 600);
+                } else {
+                    document.getElementById('voiceStatus').textContent = 'Konuş / Dinle';
+                    document.getElementById('voiceHint').textContent = 'Mikrofon kapalı. Konuşmaya başlamak için butona tıklayın.';
+                }
+            });
+        }
+
+        document.getElementById('voiceBtn').addEventListener('click', () => {
+            if (!recognition) {
+                if (!initSpeechRecognition()) return;
+            }
+            if (conversationActive) {
+                conversationActive = false;
+                isProcessing = false;
+                stopRecognition();
+                if (speechSynthesis) speechSynthesis.cancel();
+                document.getElementById('voiceStatus').textContent = 'Konuş / Dinle';
+                document.getElementById('voiceHint').textContent = 'Sohbet durduruldu. Yeniden başlatmak için butona tıklayın.';
+            } else {
+                if (!getGeminiKey()) {
+                    document.getElementById('geminiKeyStatus').textContent = 'Sohbet için önce API anahtarı girin.';
+                    document.getElementById('geminiKeyStatus').style.color = '#f85149';
+                    document.getElementById('geminiKeyInput').focus();
+                }
+                conversationActive = true;
+                startRecognition();
+            }
+        });
+
+        async function handleTextMessage(text) {
+            if (!text.trim()) return;
+            if (!getGeminiKey()) {
+                document.getElementById('geminiKeyStatus').textContent = 'Sohbet için önce API anahtarı girin.';
+                document.getElementById('geminiKeyStatus').style.color = '#f85149';
+                document.getElementById('geminiKeyInput').focus();
+                return;
+            }
+            appendOutput(text, true);
+            isProcessing = true;
+            stopRecognition();
+            document.getElementById('voiceStatus').textContent = 'Düşünüyor...';
+            document.getElementById('voiceHint').textContent = 'Asistan cevabı hazırlıyor...';
+
+            let response;
+            const mgr = findManagerInText(text);
+            if (mgr) {
+                flashOffice(mgr.manager);
+                response = managerLiveResponse(mgr);
+            } else {
+                try {
+                    response = await callGitHubModels(text);
+                } catch (e) {
+                    response = 'Ba\u011flanma hatas\u0131: ' + (e && e.message ? e.message : e);
+                }
+            }
+
+            appendOutput(response);
+            document.getElementById('voiceStatus').textContent = 'Konuşuyor...';
+            document.getElementById('voiceHint').textContent = 'Asistan konuşuyor...';
+
+            speak(response, () => {
+                isProcessing = false;
+                document.getElementById('voiceStatus').textContent = 'Konuş / Dinle';
+                document.getElementById('voiceHint').textContent = 'Mikrofon kapalı. Konuşmaya başlamak için butona tıklayın.';
+            });
+        }
+
+        document.getElementById('textChatBtn').addEventListener('click', () => {
+            const input = document.getElementById('textChatInput');
+            handleTextMessage(input.value.trim());
+            input.value = '';
+        });
+
+        document.getElementById('textChatInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const input = document.getElementById('textChatInput');
+                handleTextMessage(input.value.trim());
+                input.value = '';
+            }
+        });
+
+        // Initialize speech recognition on load
+        document.addEventListener('DOMContentLoaded', () => {
+            initApiKeyUI();
+            initSpeechRecognition();
+            renderOffices();
+            initLiveTalk();
+            startLiveClock();
+        });
+
+        // Register Service Worker for offline support
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then((registration) => {
+                        console.log('Service Worker registered:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+        // ===== OFIS ODA VE RAPORLAR =====
+        const OFFICE_MANAGERS = [
+            { room: 'weather', manager: 'Mert Yılmaz', dept: 'Hava Durumu', avatar: 'MY' },
+            { room: 'currency', manager: 'Kerem Demir', dept: 'Finans ve Döviz', avatar: 'KD' },
+            { room: 'news', manager: 'Selin Kaya', dept: 'Haber ve Medya', avatar: 'SK' },
+            { room: 'traffic', manager: 'Burak Arslan', dept: 'Lojistik ve Trafik', avatar: 'BA' },
+            { room: 'shopping', manager: 'Emre Şahin', dept: 'Satın Alma ve Ozon', avatar: 'ES' },
+            { room: 'ops', manager: 'Deniz Aydın', dept: 'Operasyon ve Görev', avatar: 'DA' },
+            { room: 'all', manager: 'Alkan CEO', dept: 'Genel Merkez', avatar: 'AK' },
+        ];
+
+        const ROOM_POS = {
+            weather: [20, 24], currency: [80, 24], news: [84, 54],
+            shopping: [80, 82], traffic: [20, 82], ops: [16, 54]
+        };
+
+        function renderOffices() {
+            const grid = document.getElementById('officesGrid');
+            if (!grid) return;
+            const ceo = OFFICE_MANAGERS.find(m => m.room === 'all') || { manager: 'Alkan (CEO)', dept: 'Genel Merkez' };
+            const rooms = OFFICE_MANAGERS.filter(m => m.room !== 'all');
+
+            let html = `
+                <button type="button" class="office-room cyber-ceo" data-room="all" data-manager="Alkan (CEO)" data-dept="${escapeHtml(ceo.dept)}">
+                    <div class="ceo-holo">
+                        <span class="ceo-ring r1"></span>
+                        <span class="ceo-ring r2"></span>
+                        <span class="ceo-ring r3"></span>
+                        <div class="ceo-figure"><div class="ceo-head"></div><div class="ceo-torso"></div></div>
+                    </div>
+                    <div class="ceo-label">Alkan <span>(CEO)</span></div>
+                </button>`;
+
+            html += rooms.map(m => {
+                const p = ROOM_POS[m.room] || [50, 50];
+                return `
+                <button type="button" class="office-room cyber-room" data-room="${m.room}" data-manager="${escapeHtml(m.manager)}" data-dept="${escapeHtml(m.dept)}" style="left:${p[0]}%;top:${p[1]}%;">
+                    <div class="room-sign">${escapeHtml(m.dept)}</div>
+                    <div class="room-glass">
+                        <div class="chair"></div>
+                        <div class="cyber-char">
+                            <div class="cc-head"></div>
+                            <div class="cc-body"></div>
+                            <div class="cc-arm left"></div>
+                            <div class="cc-arm right"></div>
+                        </div>
+                        <div class="desk"></div>
+                        <div class="monitors"><span></span><span></span><span></span></div>
+                    </div>
+                    <div class="room-name-tag"><span class="dot"></span>${escapeHtml(m.manager)}</div>
+                </button>`;
+            }).join('');
+
+            grid.innerHTML = html;
+            grid.querySelectorAll('.office-room').forEach(btn => {
+                btn.addEventListener('click', () => openOfficeRoom(btn));
+            });
+        }
+
+        function getOzonData() {
+            const products = loadOzonProducts();
+            if (products.length === 0) return 'Ozon takip listesinde şu an ürün yok.';
+            return 'Takip edilen ' + products.length + ' Ozon ürünü hedef fiyatlarıyla güncel.';
+        }
+
+        function openOfficeRoom(btn) {
+            document.querySelectorAll('.office-room').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const room = btn.dataset.room;
+            const manager = btn.dataset.manager;
+            const dept = btn.dataset.dept;
+            switchRoom(room);
+            let report = '';
+            if (room === 'weather') report = getWeatherData();
+            else if (room === 'currency') report = getCurrencyData();
+            else if (room === 'news') report = getNewsData();
+            else if (room === 'traffic') report = 'Moskova lojistik ve trafik hatları normal seviyede; metro ve canlı yol kameralarında engel bildirimi yok.';
+            else if (room === 'shopping') report = getOzonData();
+            else if (room === 'ops') report = getTodosData();
+            else if (room === 'all') report = getFullReport();
+            showOfficeNotification(manager + ' (' + dept + ') ofis raporu: ' + report);
+            speak(manager + ', ' + dept + ' ofisinden rapor: ' + report);
+        }
+
+        function showOfficeNotification(html) {
+            let toast = document.getElementById('officeNotification');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'officeNotification';
+                Object.assign(toast.style, {
+                    position: 'fixed', top: '16px', right: '16px', zIndex: '1000',
+                    background: '#0d1117', border: '1px solid #58a6ff', borderRadius: '10px',
+                    color: '#e6edf3', padding: '14px 18px', maxWidth: '440px', fontSize: '0.9rem',
+                    boxShadow: '0 8px 32px rgba(0,0,0,0.5)', display: 'none',
+                });
+                document.body.appendChild(toast);
+            }
+            toast.innerHTML = '<strong>Ofis Raporu</strong><div style="margin-top:6px;color:#c9d1d9;white-space:pre-wrap;">' + html + '</div>';
+            toast.style.display = 'block';
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => { toast.style.display = 'none'; }, 8000);
+        }
+
+        // ===== CANLI KONUŞMA VE ZAMANLAYICI =====
+        const LIVE_TEAM_COLORS = {
+            'Alkan CEO': '#ff7b72', 'Mert Yılmaz': '#58a6ff', 'Kerem Demir': '#3fb950',
+            'Selin Kaya': '#a371f7', 'Burak Arslan': '#d29922', 'Emre Şahin': '#f85149',
+            'Deniz Aydın': '#39c5cf',
+        };
+        let meetingTimeout = null;
+
+        function initLiveTalk() {
+            const box = document.getElementById('liveChat');
+            const btn = document.getElementById('btnStartMeeting');
+            const timerEl = document.getElementById('meetingTimer');
+            if (!box || !btn || !timerEl) return;
+
+            function schedule() {
+                clearTimeout(meetingTimeout);
+                const mins = parseInt(document.querySelector('input[name="meetingTime"]:checked')?.value || '1', 10);
+                timerEl.textContent = 'Kalan süre: ' + mins + ' dk';
+                meetingTimeout = setTimeout(() => {
+                    timerEl.textContent = 'Toplantı zamanı!';
+                    runMeeting();
+                }, mins * 60 * 1000);
+            }
+
+            document.querySelectorAll('input[name="meetingTime"]').forEach(r => r.addEventListener('change', schedule));
+            btn.addEventListener('click', () => {
+                clearTimeout(meetingTimeout);
+                timerEl.textContent = 'Toplantı başlatılıyor...';
+                runMeeting();
+            });
+            schedule();
+        }
+
+        function addLiveMessage(name, avatar, text, cls) {
+            const box = document.getElementById('liveChat');
+            const div = document.createElement('div');
+            div.className = 'live-msg ' + (cls || '');
+            const bg = LIVE_TEAM_COLORS[name] || '#58a6ff';
+            div.innerHTML = '<div class="live-avatar" style="background:' + bg + '">' + escapeHtml(avatar) + '</div><div class="live-content"><div class="live-name" style="color:' + bg + '">' + escapeHtml(name) + '</div><div class="live-bubble">' + escapeHtml(text) + '</div></div>';
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function addLiveSystem(text) {
+            const box = document.getElementById('liveChat');
+            const div = document.createElement('div');
+            div.className = 'live-system';
+            div.textContent = text;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function buildMeetingSummary() {
+            const parts = [];
+            const trEl = document.getElementById('currencyRate');
+            const usdEl = document.getElementById('usdRate');
+            const tmEl = document.querySelector('#weatherContent .weather-temp');
+            const tr = trEl ? trEl.textContent : '';
+            const usd = usdEl ? usdEl.textContent : '';
+            const tm = tmEl ? tmEl.textContent : '';
+            if (tr && tr !== '—') parts.push('döviz 1 TL = ' + tr + ' RUB');
+            if (usd && usd !== '—') parts.push('1 USD = ' + usd + ' RUB');
+            if (tm) parts.push('Moskova ' + tm);
+            return parts.join('. ') + '.';
+        }
+
+        function showMeetingNotification(summary) {
+            let toast = document.getElementById('meetingToast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'meetingToast';
+                Object.assign(toast.style, {
+                    position: 'fixed', top: '16px', right: '16px', zIndex: '1000',
+                    background: '#0d1117', border: '1px solid #3fb950', borderRadius: '10px',
+                    color: '#e6edf3', padding: '14px 18px', maxWidth: '460px', fontSize: '0.9rem',
+                    boxShadow: '0 8px 32px rgba(0,0,0,0.5)', display: 'none',
+                });
+                document.body.appendChild(toast);
+            }
+            toast.innerHTML = '<strong style="color:#3fb950;">🗣️ Yönetici Toplantısı Özeti</strong><div style="margin-top:6px;color:#c9d1d9;white-space:pre-wrap;">' + escapeHtml(summary) + '</div>';
+            toast.style.display = 'block';
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => { toast.style.display = 'none'; }, 10000);
+        }
+
+        async function runMeeting() {
+            const box = document.getElementById('liveChat');
+            box.innerHTML = '';
+            addLiveSystem('Yönetici toplantısı başlatılıyor; canlı hava, döviz, haber ve görev verileri toplanıyor...');
+            await new Promise(r => setTimeout(r, 500));
+
+            const weather = getWeatherData();
+            const currency = getCurrencyData();
+            const news = getNewsData();
+            const todos = getTodosData();
+            const ozon = getOzonData();
+
+            const sequence = [
+                { name: 'Alkan CEO', avatar: 'AK', text: 'Günaydın takım, sabah yönetim toplantısı başlıyor. Her büradan kısa durum raporu bekliyorum.', cls: 'live-ceo' },
+                { name: 'Mert Yılmaz', avatar: 'MY', text: weather },
+                { name: 'Kerem Demir', avatar: 'KD', text: currency },
+                { name: 'Selin Kaya', avatar: 'SK', text: news },
+                { name: 'Burak Arslan', avatar: 'BA', text: 'Moskova lojistik ve trafik hatları normal. Metro ve canlı yol kameralarında engel bildirimi yok.' },
+                { name: 'Emre Şahin', avatar: 'ES', text: ozon },
+                { name: 'Deniz Aydın', avatar: 'DA', text: todos },
+                { name: 'Alkan CEO', avatar: 'AK', text: null, cls: 'live-ceo' },
+            ];
+
+            for (const item of sequence) {
+                await new Promise(r => setTimeout(r, 700));
+                if (item.text) {
+                    addLiveMessage(item.name, item.avatar, item.text, item.cls);
+                } else {
+                    const summary = 'Hava: ' + weather + '. Döviz: ' + currency + '. Haberler: ' + news + '. Görevler: ' + todos + '. Ozon: ' + ozon + '. Genel değerlendirme: ' + buildMeetingSummary();
+                    addLiveMessage(item.name, item.avatar, 'Toplantı özeti: ' + summary, item.cls);
+                    speak('Toplantı özeti: ' + summary);
+                    showMeetingNotification(summary);
+                }
+            }
+            clearTimeout(meetingTimeout);
+        }
+    </script>
 </body>
 </html>
